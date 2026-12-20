@@ -1,0 +1,42 @@
+@layer base {
+  @keyframes collapsible-down {
+    from {
+      max-height: 0;
+    }
+    to {
+      max-height: var(--radix-collapsible-content-height);
+    }
+  }
+   10	  
+   11	  @keyframes collapsible-up {
+   12	    from {
+   13	      max-height: var(--radix-collapsible-content-height);
+   14	    }
+   15	    to {
+   16	      max-height: 0;
+   17	    }
+   18	  }
+   19	  
+   20	  .trigger {
+   21	    cursor: pointer;
+   22	    display: block;
+   23	    appearance: none;
+   24	    border: none;
+   25	    background: transparent;
+   26	    color: inherit;
+   27	  }
+   28	  
+   29	  .content {
+   30	    overflow: hidden;
+   31	  }
+   32	  
+   33	  .content[data-state="open"] {
+   34	    animation: collapsible-down var(--animation-duration-fast) ease-out;
+   35	  }
+   36	  
+   37	  .content[data-state="closed"] {
+   38	    animation: collapsible-up var(--animation-duration-fast) ease-out;
+   39	  }
+   40	  
+   41	}
+

@@ -1,0 +1,96 @@
+@layer base {
+  /* A segmented control: a tinted track, the pressed item raised as a card.
+     The track is as tall as a button of the same size (32 / 36 / 44px).
+     The root only holds the track, so layout a page puts on the group
+     (flex, wrap, gap) cannot break the track into rows. */
+  .toggleGroup {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+   10	  }
+   11	
+   12	  .track {
+   13	    display: inline-flex;
+   14	    flex-wrap: nowrap;
+   15	    align-items: center;
+   16	    gap: 2px;
+   17	    padding: 3px;
+   18	    width: fit-content;
+   19	    max-width: 100%;
+   20	    min-width: 0;
+   21	    /* Too many options for the room: scroll sideways, never wrap. */
+   22	    overflow-x: auto;
+   23	    scrollbar-width: none; /* Firefox */
+   24	    border-radius: calc(var(--radius) + 2px);
+   25	    background-color: color-mix(in srgb, var(--foreground) 6%, var(--card));
+   26	  }
+   27	
+   28	  .track::-webkit-scrollbar {
+   29	    display: none; /* Chrome, Safari */
+   30	  }
+   31	
+   32	  .toggleGroup[data-orientation="vertical"] .track {
+   33	    flex-direction: column;
+   34	    align-items: stretch;
+   35	    overflow-x: visible;
+   36	  }
+   37	
+   38	  .toggleGroup .item {
+   39	    flex-shrink: 0;
+   40	    background-color: transparent;
+   41	    border-color: transparent;
+   42	    border-radius: calc(var(--radius) - 1px);
+   43	    color: var(--muted-foreground);
+   44	  }
+   45	
+   46	  .toggleGroup .item-size-sm {
+   47	    height: 1.625rem;
+   48	    min-width: 1.625rem;
+   49	  }
+   50	
+   51	  .toggleGroup .item-size-md {
+   52	    height: 1.875rem;
+   53	    min-width: 1.875rem;
+   54	  }
+   55	
+   56	  .toggleGroup .item-size-lg {
+   57	    height: 2.375rem;
+   58	    min-width: 2.375rem;
+   59	  }
+   60	
+   61	  .toggleGroup .item:hover {
+   62	    color: var(--foreground);
+   63	  }
+   64	
+   65	  .toggleGroup .item[data-state="on"] {
+   66	    background-color: var(--card);
+   67	    color: var(--foreground);
+   68	    box-shadow:
+   69	      0 1px 2px rgb(0 0 0 / 0.1),
+   70	      0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent);
+   71	  }
+   72	
+   73	  :global(.dark) .toggleGroup .item[data-state="on"] {
+   74	    background-color: color-mix(in srgb, var(--foreground) 12%, var(--card));
+   75	  }
+   76	
+   77	  /* Keyboard focus: a 2px ring, not the usual 4px halo, so it fits inside the
+   78	     track's 3px padding and the scrolling track never clips it. */
+   79	  .toggleGroup .item:focus-visible {
+   80	    box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 22%, transparent);
+   81	  }
+   82	
+   83	  .toggleGroup .item[data-state="on"]:focus-visible {
+   84	    box-shadow:
+   85	      0 1px 2px rgb(0 0 0 / 0.1),
+   86	      0 0 0 2px color-mix(in srgb, var(--foreground) 22%, transparent);
+   87	  }
+   88	
+   89	  /* shape="pill" */
+   90	  .pill .track,
+   91	  .pill .item {
+   92	    border-radius: 9999px;
+   93	  }
+   94	}
+   95	
+

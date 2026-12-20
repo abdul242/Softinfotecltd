@@ -1,0 +1,119 @@
+@layer base {
+  /* Neutral toggles: grey at rest, a soft tint when pressed. Heights match
+     Button (32 / 36 / 44px). The base lives here, not in Button, so
+     ToggleGroup items get it too. */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+   10	    font-family: var(--font-family-base);
+   11	    font-size: 0.875rem;
+   12	    font-weight: 500;
+   13	    line-height: 1;
+   14	    white-space: nowrap;
+   15	    background-color: transparent;
+   16	    color: var(--muted-foreground);
+   17	    border: 1px solid transparent;
+   18	    border-radius: var(--radius);
+   19	    cursor: pointer;
+   20	    user-select: none;
+   21	    outline: none;
+   22	    transition:
+   23	      background-color var(--animation-duration-fast) ease,
+   24	      border-color var(--animation-duration-fast) ease,
+   25	      color var(--animation-duration-fast) ease,
+   26	      box-shadow var(--animation-duration-fast) ease;
+   27	  }
+   28	
+   29	  .toggle:focus-visible {
+   30	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+   31	  }
+   32	
+   33	  /* Sizes */
+   34	  .toggle-size-sm {
+   35	    height: 2rem;
+   36	    min-width: 2rem;
+   37	    padding: 0 8px;
+   38	    font-size: 0.8125rem;
+   39	  }
+   40	
+   41	  .toggle-size-md {
+   42	    height: 2.25rem;
+   43	    min-width: 2.25rem;
+   44	    padding: 0 10px;
+   45	  }
+   46	
+   47	  .toggle-size-lg {
+   48	    height: 2.75rem;
+   49	    min-width: 2.75rem;
+   50	    padding: 0 12px;
+   51	    border-radius: var(--radius-md);
+   52	  }
+   53	
+   54	  .toggle svg {
+   55	    flex-shrink: 0;
+   56	    width: 1rem;
+   57	    height: 1rem;
+   58	  }
+   59	
+   60	  .toggle-size-sm svg {
+   61	    width: 0.875rem;
+   62	    height: 0.875rem;
+   63	  }
+   64	
+   65	  .toggle-size-lg svg {
+   66	    width: 1.125rem;
+   67	    height: 1.125rem;
+   68	  }
+   69	
+   70	  /* shape="pill" */
+   71	  .toggle-shape-pill {
+   72	    border-radius: 9999px;
+   73	  }
+   74	
+   75	  /* Default: no surface until hovered or pressed. */
+   76	  .toggle-variant-default:hover {
+   77	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+   78	    color: var(--foreground);
+   79	  }
+   80	
+   81	  .toggle-variant-default[data-state="on"] {
+   82	    background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+   83	    color: var(--foreground);
+   84	  }
+   85	
+   86	  .toggle-variant-default[data-state="on"]:hover {
+   87	    background-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+   88	  }
+   89	
+   90	  /* Outline: raised like an outline button; pressed sinks in. */
+   91	  .toggle-variant-outline {
+   92	    background-color: var(--card);
+   93	    border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+   94	    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+   95	  }
+   96	
+   97	  .toggle-variant-outline:hover {
+   98	    background-color: color-mix(in srgb, var(--foreground) 4%, var(--card));
+   99	    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  100	    color: var(--foreground);
+  101	  }
+  102	
+  103	  .toggle-variant-outline[data-state="on"],
+  104	  .toggle-variant-outline[data-state="on"]:hover {
+  105	    background-color: color-mix(in srgb, var(--foreground) 7%, var(--card));
+  106	    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  107	    color: var(--foreground);
+  108	    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+  109	  }
+  110	
+  111	  .toggle[disabled] {
+  112	    opacity: 0.45;
+  113	    cursor: not-allowed;
+  114	    pointer-events: none;
+  115	    box-shadow: none;
+  116	  }
+  117	}
+  118	
+

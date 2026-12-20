@@ -1,0 +1,176 @@
+@layer base {
+  /* Quiet menu: a hairline border and a deep soft shadow; rows highlight
+     with a faint tint of the text colour, never the brand colour. Shared look
+     with ContextMenu, the Select list and Command.
+     A destructive row: <DropdownMenuItem data-variant="destructive">. */
+  .content,
+  .subContent {
+    min-width: 12rem;
+    overflow: hidden;
+   10	    background-color: var(--popup);
+   11	    color: var(--popup-foreground);
+   12	    border-radius: 12px;
+   13	    border: 1px solid color-mix(in srgb, var(--foreground) 9%, transparent);
+   14	    box-shadow:
+   15	      0 2px 6px rgb(0 0 0 / 0.06),
+   16	      0 16px 36px -10px rgb(0 0 0 / 0.22);
+   17	    padding: 4px;
+   18	    animation: scaleIn var(--animation-duration-fast) ease-out;
+   19	    z-index: var(--z-overlay);
+   20	  }
+   21	
+   22	  .subContent {
+   23	    animation: fadeIn var(--animation-duration-fast) ease-out;
+   24	  }
+   25	
+   26	  .item,
+   27	  .checkboxItem,
+   28	  .radioItem,
+   29	  .subTrigger {
+   30	    position: relative;
+   31	    display: flex;
+   32	    align-items: center;
+   33	    gap: 8px;
+   34	    cursor: pointer;
+   35	    user-select: none;
+   36	    border-radius: 7px;
+   37	    font-size: 0.875rem;
+   38	    line-height: 1.4;
+   39	    padding: 6px 8px;
+   40	    color: var(--popup-foreground);
+   41	    outline: none;
+   42	    transition: background-color var(--animation-duration-fast);
+   43	  }
+   44	
+   45	  .item > svg,
+   46	  .subTrigger > svg:first-child {
+   47	    width: 15px;
+   48	    height: 15px;
+   49	    flex-shrink: 0;
+   50	    color: var(--muted-foreground);
+   51	  }
+   52	
+   53	  .item:hover,
+   54	  .checkboxItem:hover,
+   55	  .radioItem:hover,
+   56	  .subTrigger:hover,
+   57	  .item[data-highlighted],
+   58	  .checkboxItem[data-highlighted],
+   59	  .radioItem[data-highlighted],
+   60	  .subTrigger[data-highlighted],
+   61	  .subTrigger[data-state="open"] {
+   62	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+   63	    color: var(--popup-foreground);
+   64	  }
+   65	
+   66	  .item:hover > svg,
+   67	  .item[data-highlighted] > svg,
+   68	  .subTrigger[data-highlighted] > svg:first-child {
+   69	    color: var(--popup-foreground);
+   70	  }
+   71	
+   72	  .item[data-variant="destructive"],
+   73	  .item[data-variant="destructive"] > svg {
+   74	    color: var(--error);
+   75	  }
+   76	
+   77	  .item[data-variant="destructive"]:hover,
+   78	  .item[data-variant="destructive"][data-highlighted] {
+   79	    background-color: color-mix(in srgb, var(--error) 9%, transparent);
+   80	    color: var(--error);
+   81	  }
+   82	
+   83	  .item[data-disabled],
+   84	  .checkboxItem[data-disabled],
+   85	  .radioItem[data-disabled],
+   86	  .subTrigger[data-disabled] {
+   87	    pointer-events: none;
+   88	    opacity: 0.5;
+   89	  }
+   90	
+   91	  .checkboxItem,
+   92	  .radioItem {
+   93	    padding-left: 30px;
+   94	  }
+   95	
+   96	  .checkboxIndicator,
+   97	  .radioIndicator {
+   98	    position: absolute;
+   99	    left: 8px;
+  100	    display: flex;
+  101	    align-items: center;
+  102	    justify-content: center;
+  103	    height: 1rem;
+  104	    width: 1rem;
+  105	  }
+  106	
+  107	  .checkboxIndicator svg {
+  108	    height: 0.875rem;
+  109	    width: 0.875rem;
+  110	  }
+  111	
+  112	  .radioIndicatorCircle {
+  113	    width: 0.4375rem;
+  114	    height: 0.4375rem;
+  115	    border-radius: var(--radius-full);
+  116	    background-color: currentColor;
+  117	  }
+  118	
+  119	  .label {
+  120	    padding: 6px 8px 4px;
+  121	    font-size: 0.75rem;
+  122	    font-weight: 500;
+  123	    color: var(--muted-foreground);
+  124	  }
+  125	
+  126	  .separator {
+  127	    height: 1px;
+  128	    margin: 4px -4px;
+  129	    background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+  130	  }
+  131	
+  132	  /* Shortcuts as small keycaps. */
+  133	  .shortcut {
+  134	    margin-left: auto;
+  135	    padding: 1px 5px;
+  136	    font-size: 0.6875rem;
+  137	    letter-spacing: 0.02em;
+  138	    color: var(--muted-foreground);
+  139	    border-radius: 4px;
+  140	    border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  141	    background-color: color-mix(in srgb, var(--foreground) 3%, transparent);
+  142	  }
+  143	
+  144	  .subTriggerIcon {
+  145	    margin-left: auto;
+  146	    height: 0.875rem;
+  147	    width: 0.875rem;
+  148	    color: var(--muted-foreground);
+  149	  }
+  150	
+  151	  .inset {
+  152	    padding-left: 30px;
+  153	  }
+  154	
+  155	  @keyframes scaleIn {
+  156	    from {
+  157	      opacity: 0;
+  158	      transform: scale(0.97);
+  159	    }
+  160	    to {
+  161	      opacity: 1;
+  162	      transform: scale(1);
+  163	    }
+  164	  }
+  165	
+  166	  @keyframes fadeIn {
+  167	    from {
+  168	      opacity: 0;
+  169	    }
+  170	    to {
+  171	      opacity: 1;
+  172	    }
+  173	  }
+  174	}
+  175	
+

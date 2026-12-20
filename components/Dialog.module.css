@@ -1,0 +1,155 @@
+@layer base {
+  /* Sectioned footer (Soft lift): a 16px-radius panel with a hairline edge
+     and a soft deep shadow over a light backdrop. The footer is its own band,
+     tinted, with a hairline above it, running to the panel's edges. The close
+     button is a quiet ghost icon. */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgb(0 0 0 / 0.32);
+   10	    z-index: var(--z-overlay) !important;
+   11	    animation: overlayShow var(--animation-duration-normal)
+   12	      cubic-bezier(0.16, 1, 0.3, 1);
+   13	  }
+   14	
+   15	  :global(.dark) .overlay {
+   16	    background-color: rgb(0 0 0 / 0.55);
+   17	  }
+   18	
+   19	  .content {
+   20	    /* The footer band uses this to reach the panel's edges. Change padding
+   21	       through it, not directly, so the band still lines up. */
+   22	    --dialog-padding: 24px;
+   23	
+   24	    /* This must be fixed, no relative or other positining, otherwise it won't show up properly. */
+   25	    position: fixed !important;
+   26	    top: 50%;
+   27	    left: 50%;
+   28	    transform: translate(-50%, -50%);
+   29	    max-width: calc(100vw - 32px);
+   30	    max-height: 85vh;
+   31	    width: 28rem;
+   32	    background-color: var(--popup);
+   33	    color: var(--popup-foreground);
+   34	    border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+   35	    border-radius: 16px;
+   36	    box-shadow:
+   37	      0 2px 6px rgb(0 0 0 / 0.06),
+   38	      0 24px 56px -16px rgb(0 0 0 / 0.32);
+   39	    z-index: var(--z-overlay) !important;
+   40	    overflow: auto;
+   41	    padding: var(--dialog-padding);
+   42	    animation: contentShow var(--animation-duration-normal)
+   43	      cubic-bezier(0.16, 1, 0.3, 1);
+   44	  }
+   45	
+   46	  .close {
+   47	    position: absolute;
+   48	    top: 14px;
+   49	    right: 14px;
+   50	    display: flex;
+   51	    align-items: center;
+   52	    justify-content: center;
+   53	    width: 2rem;
+   54	    height: 2rem;
+   55	    border-radius: var(--radius);
+   56	    background-color: transparent;
+   57	    color: var(--muted-foreground);
+   58	    border: none;
+   59	    cursor: pointer;
+   60	    transition:
+   61	      background-color var(--animation-duration-fast) ease,
+   62	      color var(--animation-duration-fast) ease;
+   63	  }
+   64	
+   65	  .close:hover {
+   66	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+   67	    color: var(--foreground);
+   68	  }
+   69	
+   70	  .close:focus-visible {
+   71	    outline: none;
+   72	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+   73	  }
+   74	
+   75	  .closeIcon {
+   76	    width: 1rem;
+   77	    height: 1rem;
+   78	  }
+   79	
+   80	  /* One even gap under the header; room on the right for the close button. */
+   81	  .header {
+   82	    display: flex;
+   83	    flex-direction: column;
+   84	    gap: 6px;
+   85	    margin-bottom: 20px;
+   86	    padding-right: 32px;
+   87	  }
+   88	
+   89	  /* A header with nothing between it and the footer (a confirmation). */
+   90	  .header:has(+ .footer) {
+   91	    margin-bottom: 0;
+   92	  }
+   93	
+   94	  .footer {
+   95	    display: flex;
+   96	    flex-wrap: wrap;
+   97	    justify-content: flex-end;
+   98	    gap: 8px;
+   99	    margin: 24px calc(-1 * var(--dialog-padding)) calc(-1 * var(--dialog-padding));
+  100	    padding: 14px var(--dialog-padding);
+  101	    border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  102	    background-color: color-mix(in srgb, var(--foreground) 3%, var(--popup));
+  103	  }
+  104	
+  105	  .title {
+  106	    margin: 0;
+  107	    font-family: var(--font-family-base);
+  108	    font-size: 1.0625rem;
+  109	    font-weight: 600;
+  110	    line-height: 1.35;
+  111	    letter-spacing: -0.01em;
+  112	    color: var(--popup-foreground);
+  113	  }
+  114	
+  115	  .description {
+  116	    margin: 0;
+  117	    font-size: 0.875rem;
+  118	    color: var(--muted-foreground);
+  119	    line-height: 1.5;
+  120	  }
+  121	
+  122	  .screenReaderText {
+  123	    position: absolute;
+  124	    width: 1px;
+  125	    height: 1px;
+  126	    padding: 0;
+  127	    margin: -1px;
+  128	    overflow: hidden;
+  129	    clip: rect(0, 0, 0, 0);
+  130	    white-space: nowrap;
+  131	    border-width: 0;
+  132	  }
+  133	
+  134	  @keyframes overlayShow {
+  135	    from {
+  136	      opacity: 0;
+  137	    }
+  138	    to {
+  139	      opacity: 1;
+  140	    }
+  141	  }
+  142	
+  143	  @keyframes contentShow {
+  144	    from {
+  145	      opacity: 0;
+  146	      scale: 0.96;
+  147	    }
+  148	    to {
+  149	      opacity: 1;
+  150	      scale: 1;
+  151	    }
+  152	  }
+  153	}
+  154	
+

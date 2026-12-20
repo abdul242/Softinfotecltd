@@ -1,0 +1,106 @@
+@layer base {
+  .root {
+    width: 100%;
+    margin: var(--spacing-2) 0;
+  }
+
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+   10	    align-items: center;
+   11	    justify-content: center;
+   12	    gap: var(--spacing-1);
+   13	    list-style: none;
+   14	    margin: 0;
+   15	    padding: 0;
+   16	  }
+   17	
+   18	  .item {
+   19	    display: inline-flex;
+   20	    align-items: center;
+   21	    justify-content: center;
+   22	  }
+   23	
+   24	  /* Page links are ghost buttons; the current page is raised like an outline
+   25	     button (Soft lift), not a solid brand block. */
+   26	  .link {
+   27	    min-width: 2.25rem;
+   28	    height: 2.25rem;
+   29	    padding: 0 var(--spacing-2);
+   30	    font-size: 0.875rem;
+   31	    border: 1px solid transparent;
+   32	    background-color: transparent;
+   33	    color: var(--muted-foreground);
+   34	  }
+   35	
+   36	  .link:hover {
+   37	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+   38	    color: var(--foreground);
+   39	  }
+   40	
+   41	  .link:active {
+   42	    background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+   43	  }
+   44	
+   45	  .link:focus-visible {
+   46	    outline: none;
+   47	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+   48	  }
+   49	
+   50	  .active,
+   51	  .active:hover {
+   52	    background-color: var(--card);
+   53	    border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+   54	    color: var(--foreground);
+   55	    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+   56	  }
+   57	
+   58	  .icon {
+   59	    width: 1rem;
+   60	    height: 1rem;
+   61	    flex-shrink: 0;
+   62	  }
+   63	
+   64	  .ellipsis {
+   65	    display: inline-flex;
+   66	    align-items: center;
+   67	    justify-content: center;
+   68	    height: 2.25rem;
+   69	    padding: 0 var(--spacing-1);
+   70	    color: var(--surface-foreground);
+   71	  }
+   72	
+   73	  /* Previous and Next buttons */
+   74	  .link span {
+   75	    display: inline-flex;
+   76	    align-items: center;
+   77	  }
+   78	
+   79	  .link span + .icon {
+   80	    margin-left: var(--spacing-1);
+   81	  }
+   82	
+   83	  .icon + span {
+   84	    margin-left: var(--spacing-1);
+   85	  }
+   86	
+   87	  /* Responsive adjustments */
+   88	  @media (max-width: 640px) {
+   89	    .link span:not(.icon) {
+   90	      display: none;
+   91	    }
+   92	
+   93	    .link {
+   94	      min-width: 2rem;
+   95	      height: 2rem;
+   96	      padding: 0;
+   97	    }
+   98	
+   99	    .ellipsis {
+  100	      height: 2rem;
+  101	    }
+  102	  }
+  103	
+  104	}
+  105	
+

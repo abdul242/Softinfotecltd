@@ -1,0 +1,167 @@
+@layer base {
+  .container {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding-top: var(--spacing-4);
+    font-family: var(--font-family-base);
+  }
+
+  /* Recharts theming */
+   10	  .container :global(.recharts-cartesian-axis-tick text) {
+   11	    fill: var(--muted-foreground);
+   12	    font-size: 0.75rem;
+   13	  }
+   14	
+   15	  .container :global(.recharts-cartesian-axis-line),
+   16	  .container :global(.recharts-cartesian-axis-tick-line) {
+   17	    stroke: var(--border);
+   18	  }
+   19	
+   20	  .container :global(.recharts-cartesian-grid line),
+   21	  .container :global(.recharts-polar-grid),
+   22	  .container :global(.recharts-reference-line line) {
+   23	    stroke: color-mix(in srgb, var(--border) 50%, transparent);
+   24	  }
+   25	
+   26	  .container :global(.recharts-curve.recharts-tooltip-cursor) {
+   27	    stroke: var(--border);
+   28	  }
+   29	
+   30	  .container :global(.recharts-rectangle.recharts-tooltip-cursor) {
+   31	    fill: var(--muted);
+   32	    opacity: 0.3;
+   33	  }
+   34	
+   35	  .container :global(.recharts-dot[stroke="#fff"]),
+   36	  .container :global(.recharts-sector[stroke="#fff"]) {
+   37	    stroke: transparent;
+   38	  }
+   39	
+   40	  .container :global(.recharts-radial-bar-background-sector) {
+   41	    fill: var(--muted);
+   42	  }
+   43	
+   44	  /* Recharts 3 enables the keyboard accessibility layer by default; keep focus rings off the SVG internals. */
+   45	  .container :global(.recharts-surface),
+   46	  .container :global(.recharts-layer),
+   47	  .container :global(.recharts-sector),
+   48	  .container :global(.recharts-wrapper) {
+   49	    outline: none;
+   50	  }
+   51	
+   52	  /* Tooltip */
+   53	  .tooltip {
+   54	    background-color: var(--popup);
+   55	    color: var(--popup-foreground);
+   56	    border: 1px solid var(--border);
+   57	    border-radius: var(--radius);
+   58	    box-shadow: var(--shadow-md);
+   59	    padding: var(--spacing-3);
+   60	    min-width: 160px;
+   61	    max-width: 300px;
+   62	    font-size: 0.875rem;
+   63	    animation: tooltipFadeIn var(--animation-duration-normal) ease-in-out;
+   64	  }
+   65	
+   66	  @keyframes tooltipFadeIn {
+   67	    from {
+   68	      opacity: 0;
+   69	      transform: translateY(-4px);
+   70	    }
+   71	    to {
+   72	      opacity: 1;
+   73	      transform: translateY(0);
+   74	    }
+   75	  }
+   76	
+   77	  .tooltipLabel {
+   78	    font-weight: 600;
+   79	    margin-bottom: var(--spacing-2);
+   80	    padding-bottom: var(--spacing-2);
+   81	    border-bottom: 1px solid var(--border);
+   82	  }
+   83	
+   84	  .tooltipItems {
+   85	    display: flex;
+   86	    flex-direction: column;
+   87	    gap: var(--spacing-2);
+   88	  }
+   89	
+   90	  .tooltipItem {
+   91	    display: flex;
+   92	    align-items: center;
+   93	    gap: var(--spacing-2);
+   94	  }
+   95	
+   96	  .tooltipItemLabel {
+   97	    flex: 1;
+   98	    font-weight: 500;
+   99	  }
+  100	
+  101	  .tooltipItemValue {
+  102	    font-weight: 600;
+  103	    font-variant-numeric: tabular-nums;
+  104	  }
+  105	
+  106	  .indicator {
+  107	    flex-shrink: 0;
+  108	    --indicator-color-resolved: var(--indicator-color, var(--chart-color-1));
+  109	  }
+  110	
+  111	  .indicator-dot {
+  112	    width: 8px;
+  113	    height: 8px;
+  114	    border-radius: var(--radius-full);
+  115	    background-color: var(--indicator-color-resolved);
+  116	  }
+  117	
+  118	  .indicator-line {
+  119	    width: 12px;
+  120	    height: 2px;
+  121	    background-color: var(--indicator-color-resolved);
+  122	  }
+  123	
+  124	  .indicator-dashed {
+  125	    width: 12px;
+  126	    height: 2px;
+  127	    background: repeating-linear-gradient(
+  128	      to right,
+  129	      var(--indicator-color-resolved) 0 2px,
+  130	      transparent 2px 4px
+  131	    );
+  132	  }
+  133	
+  134	  /* Legend */
+  135	  .legend {
+  136	    display: flex;
+  137	    flex-wrap: wrap;
+  138	    gap: var(--spacing-4);
+  139	    justify-content: center;
+  140	    padding: var(--spacing-2);
+  141	  }
+  142	
+  143	  .legend-top {
+  144	    margin-bottom: var(--spacing-2);
+  145	  }
+  146	
+  147	  .legend-bottom {
+  148	    margin-top: var(--spacing-2);
+  149	  }
+  150	
+  151	  .legendItem {
+  152	    display: flex;
+  153	    align-items: center;
+  154	    gap: var(--spacing-2);
+  155	    font-size: 0.875rem;
+  156	    color: var(--surface-foreground);
+  157	  }
+  158	
+  159	  .legendItemIcon {
+  160	    width: 12px;
+  161	    height: 12px;
+  162	    border-radius: var(--radius-sm);
+  163	    flex-shrink: 0;
+  164	  }
+  165	}
+  166	
+
