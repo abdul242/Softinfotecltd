@@ -7,13 +7,11 @@
 // together with this in one toolcall.
 
 export interface User {
-   10	  id: number;
-   11	  email: string;
-   12	  displayName: string;
-   13	  avatarUrl: string | null;
-   14	  // adjust this as necessary
-   15	  role: "super_admin" | "admin" | "engineer" | "support" | "user";
-   16	  mustChangePassword?: boolean;
-   17	}
-   18	
-
+  id: number;
+  email: string;
+  displayName: string;
+  avatarUrl: string | null;
+  // adjust this as necessary
+  role: "super_admin" | "admin" | "engineer" | "support" | "user";
+  mustChangePassword?: boolean;
+}

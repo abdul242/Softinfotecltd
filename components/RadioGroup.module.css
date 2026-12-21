@@ -7,72 +7,70 @@
   /* Like Checkbox: a hairline ring on the card colour, no shadow (a lifted
      control is noise in a long list); checked is a flat brand fill with a
      white dot. */
-   10	  .item {
-   11	    position: relative;
-   12	    width: 1.125rem;
-   13	    height: 1.125rem;
-   14	    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
-   15	    border-radius: var(--radius-full);
-   16	    background-color: var(--card);
-   17	    cursor: pointer;
-   18	    margin: 0;
-   19	    padding: 0;
-   20	    transition:
-   21	      background-color var(--animation-duration-fast) ease,
-   22	      border-color var(--animation-duration-fast) ease,
-   23	      box-shadow var(--animation-duration-fast) ease;
-   24	    appearance: none;
-   25	    flex-shrink: 0;
-   26	  }
-   27	
-   28	  .item:not([data-state="checked"]):hover {
-   29	    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
-   30	  }
-   31	
-   32	  .item[data-state="checked"] {
-   33	    background-color: var(--primary);
-   34	    border-color: var(--primary);
-   35	  }
-   36	
-   37	  .item[data-state="checked"]:hover {
-   38	    background-color: color-mix(in oklch, var(--primary) 88%, black);
-   39	    border-color: color-mix(in oklch, var(--primary) 88%, black);
-   40	  }
-   41	
-   42	  /* Keyboard focus: a soft neutral halo, the same on every small control. */
-   43	  .item:focus-visible {
-   44	    outline: none;
-   45	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-   46	  }
-   47	
-   48	  .item:disabled {
-   49	    opacity: 0.45;
-   50	    cursor: not-allowed;
-   51	  }
-   52	
-   53	  .indicator {
-   54	    display: flex;
-   55	    align-items: center;
-   56	    justify-content: center;
-   57	    width: 100%;
-   58	    height: 100%;
-   59	    position: relative;
-   60	    padding: 0;
-   61	  }
-   62	
-   63	  .indicatorInner {
-   64	    width: 0.375rem;
-   65	    height: 0.375rem;
-   66	    border-radius: var(--radius-full);
-   67	    background-color: var(--primary-foreground);
-   68	    transform: scale(0);
-   69	    transition: transform var(--animation-duration-fast)
-   70	      cubic-bezier(0.16, 1, 0.3, 1);
-   71	  }
-   72	
-   73	  .item[data-state="checked"] .indicatorInner {
-   74	    transform: scale(1);
-   75	  }
-   76	}
-   77	
+  .item {
+    position: relative;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+    border-radius: var(--radius-full);
+    background-color: var(--card);
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    transition:
+      background-color var(--animation-duration-fast) ease,
+      border-color var(--animation-duration-fast) ease,
+      box-shadow var(--animation-duration-fast) ease;
+    appearance: none;
+    flex-shrink: 0;
+  }
 
+  .item:not([data-state="checked"]):hover {
+    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
+  }
+
+  .item[data-state="checked"] {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .item[data-state="checked"]:hover {
+    background-color: color-mix(in oklch, var(--primary) 88%, black);
+    border-color: color-mix(in oklch, var(--primary) 88%, black);
+  }
+
+  /* Keyboard focus: a soft neutral halo, the same on every small control. */
+  .item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 0;
+  }
+
+  .indicatorInner {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--primary-foreground);
+    transform: scale(0);
+    transition: transform var(--animation-duration-fast)
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .item[data-state="checked"] .indicatorInner {
+    transform: scale(1);
+  }
+}

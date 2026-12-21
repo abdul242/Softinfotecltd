@@ -7,23 +7,21 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   variant?: "default" | "clear";
 }
 
-   10	export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-   11	  (
-   12	    { className, disableResize = false, variant = "default", ...props },
-   13	    ref
-   14	  ) => {
-   15	    const resizeClass = disableResize ? styles.noResize : "";
-   16	
-   17	    return (
-   18	      <textarea
-   19	        ref={ref}
-   20	        className={`${inputStyles.input} ${styles.textarea} ${resizeClass} ${styles[variant]} ${className || ""}`}
-   21	        {...props}
-   22	      />
-   23	    );
-   24	  }
-   25	);
-   26	
-   27	Textarea.displayName = "Textarea";
-   28	
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
+  (
+    { className, disableResize = false, variant = "default", ...props },
+    ref
+  ) => {
+    const resizeClass = disableResize ? styles.noResize : "";
 
+    return (
+      <textarea
+        ref={ref}
+        className={`${inputStyles.input} ${styles.textarea} ${resizeClass} ${styles[variant]} ${className || ""}`}
+        {...props}
+      />
+    );
+  }
+);
+
+Textarea.displayName = "Textarea";

@@ -7,28 +7,26 @@ export const schema = z.object({
 
 export type OutputType = { ok: true };
 
-   10	export const postRequestPasswordReset = async (
-   11	  body: z.infer<typeof schema>,
-   12	  init?: RequestInit
-   13	): Promise<OutputType> => {
-   14	  const validatedInput = schema.parse(body);
-   15	  const result = await fetch(`/_api/auth/request_password_reset`, {
-   16	    method: "POST",
-   17	    body: superjson.stringify(validatedInput),
-   18	    ...init,
-   19	    headers: {
-   20	      "Content-Type": "application/json",
-   21	      ...(init?.headers ?? {}),
-   22	    },
-   23	    credentials: "include",
-   24	  });
-   25	
-   26	  if (!result.ok) {
-   27	    const errorData = superjson.parse<{ message: string }>(await result.text());
-   28	    throw new Error(errorData.message || "Could not send a reset code");
-   29	  }
-   30	
-   31	  return superjson.parse<OutputType>(await result.text());
-   32	};
-   33	
+export const postRequestPasswordReset = async (
+  body: z.infer<typeof schema>,
+  init?: RequestInit
+): Promise<OutputType> => {
+  const validatedInput = schema.parse(body);
+  const result = await fetch(`/_api/auth/request_password_reset`, {
+    method: "POST",
+    body: superjson.stringify(validatedInput),
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+    credentials: "include",
+  });
 
+  if (!result.ok) {
+    const errorData = superjson.parse<{ message: string }>(await result.text());
+    throw new Error(errorData.message || "Could not send a reset code");
+  }
+
+  return superjson.parse<OutputType>(await result.text());
+};

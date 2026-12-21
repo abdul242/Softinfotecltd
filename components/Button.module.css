@@ -7,239 +7,237 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-   10	    gap: 6px;
-   11	    font-family: var(--font-family-base);
-   12	    font-size: 0.875rem;
-   13	    font-weight: 500;
-   14	    line-height: 1;
-   15	    border-radius: var(--radius);
-   16	    white-space: nowrap;
-   17	    text-decoration: none;
-   18	    cursor: pointer;
-   19	    user-select: none;
-   20	    transition:
-   21	      background-color var(--animation-duration-fast) ease,
-   22	      border-color var(--animation-duration-fast) ease,
-   23	      color var(--animation-duration-fast) ease,
-   24	      box-shadow var(--animation-duration-fast) ease;
-   25	    outline: none;
-   26	    border: 1px solid transparent;
-   27	    position: relative;
-   28	  }
-   29	
-   30	  /* Keyboard focus: a soft neutral halo, the same on every small control. */
-   31	  .button:focus-visible {
-   32	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-   33	    outline: none;
-   34	  }
-   35	
-   36	  /* Sizes */
-   37	  .sm {
-   38	    height: 2rem;
-   39	    padding: 0 10px;
-   40	    font-size: 0.8125rem;
-   41	  }
-   42	
-   43	  .md {
-   44	    height: 2.25rem;
-   45	    padding: 0 14px;
-   46	  }
-   47	
-   48	  .lg {
-   49	    height: 2.75rem;
-   50	    padding: 0 18px;
-   51	    font-size: 0.9375rem;
-   52	    border-radius: var(--radius-md);
-   53	  }
-   54	
-   55	  .icon,
-   56	  .icon-md {
-   57	    width: 2.25rem;
-   58	    height: 2.25rem;
-   59	    padding: 0;
-   60	  }
-   61	
-   62	  .icon-sm {
-   63	    width: 2rem;
-   64	    height: 2rem;
-   65	    padding: 0;
-   66	  }
-   67	
-   68	  .icon-lg {
-   69	    width: 2.75rem;
-   70	    height: 2.75rem;
-   71	    padding: 0;
-   72	    border-radius: var(--radius-md);
-   73	  }
-   74	
-   75	  /* shape="pill": fully rounded, a little more room at the sides. */
-   76	  .pill {
-   77	    border-radius: 9999px;
-   78	  }
-   79	
-   80	  .pill.sm {
-   81	    padding: 0 12px;
-   82	  }
-   83	
-   84	  .pill.md {
-   85	    padding: 0 16px;
-   86	  }
-   87	
-   88	  .pill.lg {
-   89	    padding: 0 22px;
-   90	  }
-   91	
-   92	  /* Icons */
-   93	  .button svg {
-   94	    flex-shrink: 0;
-   95	    width: 1rem;
-   96	    height: 1rem;
-   97	  }
-   98	
-   99	  .sm svg,
-  100	  .icon-sm svg {
-  101	    width: 0.875rem;
-  102	    height: 0.875rem;
-  103	  }
-  104	
-  105	  .lg svg,
-  106	  .icon-lg svg {
-  107	    width: 1.125rem;
-  108	    height: 1.125rem;
-  109	  }
-  110	
-  111	  /* Primary: the one brand-coloured button. */
-  112	  .primary {
-  113	    background-color: var(--primary);
-  114	    color: var(--primary-foreground);
-  115	    border-color: var(--primary);
-  116	    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
-  117	    --spinner-color: var(--primary-foreground);
-  118	  }
-  119	
-  120	  .primary:hover {
-  121	    background-color: color-mix(in oklch, var(--primary) 88%, black);
-  122	    border-color: color-mix(in oklch, var(--primary) 88%, black);
-  123	    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.2);
-  124	  }
-  125	
-  126	  .primary:active {
-  127	    background-color: color-mix(in oklch, var(--primary) 80%, black);
-  128	    border-color: color-mix(in oklch, var(--primary) 80%, black);
-  129	    box-shadow: none;
-  130	  }
-  131	
-  132	  /* Secondary: a neutral tinted button, no border. */
-  133	  .secondary {
-  134	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
-  135	    color: var(--foreground);
-  136	    --spinner-color: var(--foreground);
-  137	  }
-  138	
-  139	  .secondary:hover {
-  140	    background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
-  141	  }
-  142	
-  143	  .secondary:active {
-  144	    background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
-  145	  }
-  146	
-  147	  /* Destructive: solid error colour, lifted like primary. */
-  148	  .destructive {
-  149	    background-color: var(--error);
-  150	    color: var(--error-foreground);
-  151	    border-color: var(--error);
-  152	    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
-  153	    --spinner-color: var(--error-foreground);
-  154	  }
-  155	
-  156	  .destructive:hover {
-  157	    background-color: color-mix(in oklch, var(--error) 88%, black);
-  158	    border-color: color-mix(in oklch, var(--error) 88%, black);
-  159	    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.2);
-  160	  }
-  161	
-  162	  .destructive:active {
-  163	    background-color: color-mix(in oklch, var(--error) 80%, black);
-  164	    border-color: color-mix(in oklch, var(--error) 80%, black);
-  165	    box-shadow: none;
-  166	  }
-  167	
-  168	  /* Outline: text-colour label on the card, a hairline border, slightly
-  169	     raised. The secondary action next to a primary button, and menu triggers. */
-  170	  .outline {
-  171	    background-color: var(--card);
-  172	    border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
-  173	    color: var(--foreground);
-  174	    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-  175	    --spinner-color: var(--foreground);
-  176	  }
-  177	
-  178	  .outline:hover,
-  179	  .outline[data-state="open"] {
-  180	    background-color: color-mix(in srgb, var(--foreground) 4%, var(--card));
-  181	    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
-  182	    box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.14);
-  183	  }
-  184	
-  185	  .outline:active {
-  186	    background-color: color-mix(in srgb, var(--foreground) 7%, var(--card));
-  187	    box-shadow: none;
-  188	  }
-  189	
-  190	  /* Ghost: no surface until hovered. */
-  191	  .ghost {
-  192	    background-color: transparent;
-  193	    color: var(--foreground);
-  194	    --spinner-color: var(--foreground);
-  195	  }
-  196	
-  197	  .ghost:hover {
-  198	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
-  199	  }
-  200	
-  201	  .ghost:active {
-  202	    background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
-  203	  }
-  204	
-  205	  /* Link: brand-coloured text, underline on hover. */
-  206	  .link {
-  207	    height: auto;
-  208	    padding: 0;
-  209	    border: none;
-  210	    border-radius: var(--radius-sm);
-  211	    background-color: transparent;
-  212	    color: var(--primary);
-  213	    text-underline-offset: 3px;
-  214	    --spinner-color: var(--primary);
-  215	  }
-  216	
-  217	  .link:hover {
-  218	    text-decoration: underline;
-  219	  }
-  220	
-  221	  /* Focus keeps the lifted buttons' own shadow under the halo. */
-  222	  .primary:focus-visible,
-  223	  .outline:focus-visible {
-  224	    box-shadow:
-  225	      0 1px 2px rgb(0 0 0 / 0.08),
-  226	      0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-  227	  }
-  228	
-  229	  .destructive:focus-visible {
-  230	    box-shadow:
-  231	      0 1px 2px rgb(0 0 0 / 0.08),
-  232	      0 0 0 4px color-mix(in srgb, var(--error) 18%, transparent);
-  233	  }
-  234	
-  235	  /* Disabled */
-  236	  .disabled,
-  237	  .button:disabled {
-  238	    opacity: 0.45;
-  239	    cursor: not-allowed;
-  240	    pointer-events: none;
-  241	    box-shadow: none;
-  242	  }
-  243	}
-  244	
+    gap: 6px;
+    font-family: var(--font-family-base);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    border-radius: var(--radius);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--animation-duration-fast) ease,
+      border-color var(--animation-duration-fast) ease,
+      color var(--animation-duration-fast) ease,
+      box-shadow var(--animation-duration-fast) ease;
+    outline: none;
+    border: 1px solid transparent;
+    position: relative;
+  }
 
+  /* Keyboard focus: a soft neutral halo, the same on every small control. */
+  .button:focus-visible {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+    outline: none;
+  }
+
+  /* Sizes */
+  .sm {
+    height: 2rem;
+    padding: 0 10px;
+    font-size: 0.8125rem;
+  }
+
+  .md {
+    height: 2.25rem;
+    padding: 0 14px;
+  }
+
+  .lg {
+    height: 2.75rem;
+    padding: 0 18px;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-md);
+  }
+
+  .icon,
+  .icon-md {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+  }
+
+  .icon-sm {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+  }
+
+  .icon-lg {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border-radius: var(--radius-md);
+  }
+
+  /* shape="pill": fully rounded, a little more room at the sides. */
+  .pill {
+    border-radius: 9999px;
+  }
+
+  .pill.sm {
+    padding: 0 12px;
+  }
+
+  .pill.md {
+    padding: 0 16px;
+  }
+
+  .pill.lg {
+    padding: 0 22px;
+  }
+
+  /* Icons */
+  .button svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sm svg,
+  .icon-sm svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .lg svg,
+  .icon-lg svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  /* Primary: the one brand-coloured button. */
+  .primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+    --spinner-color: var(--primary-foreground);
+  }
+
+  .primary:hover {
+    background-color: color-mix(in oklch, var(--primary) 88%, black);
+    border-color: color-mix(in oklch, var(--primary) 88%, black);
+    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.2);
+  }
+
+  .primary:active {
+    background-color: color-mix(in oklch, var(--primary) 80%, black);
+    border-color: color-mix(in oklch, var(--primary) 80%, black);
+    box-shadow: none;
+  }
+
+  /* Secondary: a neutral tinted button, no border. */
+  .secondary {
+    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+    color: var(--foreground);
+    --spinner-color: var(--foreground);
+  }
+
+  .secondary:hover {
+    background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
+
+  .secondary:active {
+    background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
+  }
+
+  /* Destructive: solid error colour, lifted like primary. */
+  .destructive {
+    background-color: var(--error);
+    color: var(--error-foreground);
+    border-color: var(--error);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+    --spinner-color: var(--error-foreground);
+  }
+
+  .destructive:hover {
+    background-color: color-mix(in oklch, var(--error) 88%, black);
+    border-color: color-mix(in oklch, var(--error) 88%, black);
+    box-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.2);
+  }
+
+  .destructive:active {
+    background-color: color-mix(in oklch, var(--error) 80%, black);
+    border-color: color-mix(in oklch, var(--error) 80%, black);
+    box-shadow: none;
+  }
+
+  /* Outline: text-colour label on the card, a hairline border, slightly
+     raised. The secondary action next to a primary button, and menu triggers. */
+  .outline {
+    background-color: var(--card);
+    border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+    color: var(--foreground);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+    --spinner-color: var(--foreground);
+  }
+
+  .outline:hover,
+  .outline[data-state="open"] {
+    background-color: color-mix(in srgb, var(--foreground) 4%, var(--card));
+    border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+    box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.14);
+  }
+
+  .outline:active {
+    background-color: color-mix(in srgb, var(--foreground) 7%, var(--card));
+    box-shadow: none;
+  }
+
+  /* Ghost: no surface until hovered. */
+  .ghost {
+    background-color: transparent;
+    color: var(--foreground);
+    --spinner-color: var(--foreground);
+  }
+
+  .ghost:hover {
+    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+  }
+
+  .ghost:active {
+    background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  /* Link: brand-coloured text, underline on hover. */
+  .link {
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--primary);
+    text-underline-offset: 3px;
+    --spinner-color: var(--primary);
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  /* Focus keeps the lifted buttons' own shadow under the halo. */
+  .primary:focus-visible,
+  .outline:focus-visible {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .destructive:focus-visible {
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 0 0 4px color-mix(in srgb, var(--error) 18%, transparent);
+  }
+
+  /* Disabled */
+  .disabled,
+  .button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+  }
+}

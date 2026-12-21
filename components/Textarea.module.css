@@ -7,28 +7,26 @@
   }
 
   .textarea::placeholder {
-   10	    color: var(--muted-foreground);
-   11	  }
-   12	
-   13	  .noResize {
-   14	    resize: none;
-   15	  }
-   16	
-   17	  .clear {
-   18	    background-color: transparent;
-   19	    border: none;
-   20	    padding: 0;
-   21	    box-shadow: none;
-   22	    border-radius: 0;
-   23	  }
-   24	
-   25	  .clear:hover,
-   26	  .clear:focus {
-   27	    background-color: transparent;
-   28	    border: none;
-   29	    box-shadow: none;
-   30	  }
-   31	
-   32	}
-   33	
+    color: var(--muted-foreground);
+  }
 
+  .noResize {
+    resize: none;
+  }
+
+  .clear {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .clear:hover,
+  .clear:focus {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+}

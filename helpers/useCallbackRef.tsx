@@ -7,18 +7,18 @@ import { useRef, useLayoutEffect, useCallback } from "react";
  */
 export function useCallbackRef<T extends (...args: any[]) => any>(
   callback: T,
-   10	): T {
-   11	  const callbackRef = useRef(callback);
-   12	
-   13	  // useLayoutEffect runs in the "Commit Phase"
-   14	  // This only happens AFTER React is sure this render is going to the screen.
-   15	  useLayoutEffect(() => {
-   16	    callbackRef.current = callback;
-   17	  });
-   18	
-   19	  return useCallback(
-   20	    ((...args) => callbackRef.current?.(...args)) as T,
-   21	    [],
-   22	  ) as T;
-   23	}
+): T {
+  const callbackRef = useRef(callback);
+
+  // useLayoutEffect runs in the "Commit Phase"
+  // This only happens AFTER React is sure this render is going to the screen.
+  useLayoutEffect(() => {
+    callbackRef.current = callback;
+  });
+
+  return useCallback(
+    ((...args) => callbackRef.current?.(...args)) as T,
+    [],
+  ) as T;
+}
    24

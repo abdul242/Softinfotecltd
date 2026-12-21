@@ -7,17 +7,17 @@ interface SpinnerProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const Spinner: React.FC<SpinnerProps> = ({
   size = "md",
-   10	  className,
-   11	  ...props
-   12	}) => {
-   13	  return (
-   14	    <div
-   15	      className={`${styles.spinner} ${styles[size]} ${className || ""}`}
-   16	      {...props}
-   17	      role="status"
-   18	    >
-   19	      <div className={styles.spinnerInner}></div>
-   20	    </div>
-   21	  );
-   22	};
+  className,
+  ...props
+}) => {
+  return (
+    <div
+      className={`${styles.spinner} ${styles[size]} ${className || ""}`}
+      {...props}
+      role="status"
+    >
+      <div className={styles.spinnerInner}></div>
+    </div>
+  );
+};
    23

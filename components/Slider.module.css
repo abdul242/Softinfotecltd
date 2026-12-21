@@ -7,57 +7,57 @@
     height: 1.5rem;
     touch-action: none;
     user-select: none;
-   10	    cursor: pointer;
-   11	  }
-   12	  
-   13	  .track {
-   14	    position: absolute;
-   15	    height: 0.375rem;
-   16	    width: 100%;
-   17	    background-color: var(--muted);
-   18	    border-radius: var(--radius-full);
-   19	    transition: background-color var(--animation-duration-fast) ease;
-   20	  }
-   21	  
-   22	  .range {
-   23	    position: absolute;
-   24	    height: 100%;
-   25	    background-color: var(--primary);
-   26	    border-radius: var(--radius-full);
-   27	    transition: background-color var(--animation-duration-fast) ease;
-   28	  }
-   29	  
-   30	  .thumb {
-   31	    display: block;
-   32	    width: 1rem;
-   33	    height: 1rem;
-   34	    background-color: var(--primary);
-   35	    border-radius: var(--radius-full);
-   36	    border: 2px solid var(--background);
-   37	    box-shadow: var(--shadow);
-   38	    transition: 
-   39	      transform var(--animation-duration-fast) ease,
-   40	      box-shadow var(--animation-duration-fast) ease;
-   41	  }
-   42	  
-   43	  .slider:hover .track {
-   44	    background-color: var(--muted-foreground);
-   45	  }
-   46	  
-   47	  .slider:hover .thumb,
-   48	  .slider:focus-visible .thumb {
-   49	    transform: scale(1.1);
-   50	    box-shadow: var(--shadow-md);
-   51	  }
-   52	  
-   53	  .slider:focus-visible {
-   54	    outline: none;
-   55	  }
-   56	  
-   57	  .slider:focus-visible .thumb {
-   58	    box-shadow:
-   59	      var(--shadow-md),
-   60	      0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-   61	  }
-   62	}
+    cursor: pointer;
+  }
+
+  .track {
+    position: absolute;
+    height: 0.375rem;
+    width: 100%;
+    background-color: var(--muted);
+    border-radius: var(--radius-full);
+    transition: background-color var(--animation-duration-fast) ease;
+  }
+
+  .range {
+    position: absolute;
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    transition: background-color var(--animation-duration-fast) ease;
+  }
+
+  .thumb {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--background);
+    box-shadow: var(--shadow);
+    transition:
+      transform var(--animation-duration-fast) ease,
+      box-shadow var(--animation-duration-fast) ease;
+  }
+
+  .slider:hover .track {
+    background-color: var(--muted-foreground);
+  }
+
+  .slider:hover .thumb,
+  .slider:focus-visible .thumb {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+  }
+
+  .slider:focus-visible {
+    outline: none;
+  }
+
+  .slider:focus-visible .thumb {
+    box-shadow:
+      var(--shadow-md),
+      0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+}
 

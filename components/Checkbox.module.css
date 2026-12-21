@@ -7,68 +7,66 @@
     align-items: center;
     justify-content: center;
     vertical-align: middle;
-   10	  }
-   11	
-   12	  .checkbox {
-   13	    appearance: none;
-   14	    position: relative;
-   15	    width: 1.125rem;
-   16	    height: 1.125rem;
-   17	    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
-   18	    border-radius: 5px;
-   19	    background-color: var(--card);
-   20	    cursor: pointer;
-   21	    margin: 0;
-   22	    padding: 0;
-   23	    transition:
-   24	      background-color var(--animation-duration-fast) ease,
-   25	      border-color var(--animation-duration-fast) ease,
-   26	      box-shadow var(--animation-duration-fast) ease;
-   27	  }
-   28	
-   29	  .checkbox:not(:checked):hover {
-   30	    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
-   31	  }
-   32	
-   33	  .checkbox:checked {
-   34	    background-color: var(--primary);
-   35	    border-color: var(--primary);
-   36	  }
-   37	
-   38	  .checkbox:checked:hover {
-   39	    background-color: color-mix(in oklch, var(--primary) 88%, black);
-   40	    border-color: color-mix(in oklch, var(--primary) 88%, black);
-   41	  }
-   42	
-   43	  /* Keyboard focus: a soft neutral halo, the same on every small control. */
-   44	  .checkbox:focus-visible {
-   45	    outline: none;
-   46	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-   47	  }
-   48	
-   49	  .checkbox:disabled {
-   50	    opacity: 0.45;
-   51	    cursor: not-allowed;
-   52	  }
-   53	
-   54	  .checkmark {
-   55	    position: absolute;
-   56	    width: 0.75rem;
-   57	    height: 0.75rem;
-   58	    stroke-width: 3;
-   59	    color: var(--primary-foreground);
-   60	    pointer-events: none;
-   61	    opacity: 0;
-   62	    transform: scale(0.6);
-   63	    transition:
-   64	      opacity var(--animation-duration-fast) ease,
-   65	      transform var(--animation-duration-fast) cubic-bezier(0.16, 1, 0.3, 1);
-   66	  }
-   67	
-   68	  .checkbox:checked + .checkmark {
-   69	    opacity: 1;
-   70	    transform: scale(1);
-   71	  }
-   72	}
-   73	
+  }
 
+  .checkbox {
+    appearance: none;
+    position: relative;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+    border-radius: 5px;
+    background-color: var(--card);
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    transition:
+      background-color var(--animation-duration-fast) ease,
+      border-color var(--animation-duration-fast) ease,
+      box-shadow var(--animation-duration-fast) ease;
+  }
+
+  .checkbox:not(:checked):hover {
+    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
+  }
+
+  .checkbox:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .checkbox:checked:hover {
+    background-color: color-mix(in oklch, var(--primary) 88%, black);
+    border-color: color-mix(in oklch, var(--primary) 88%, black);
+  }
+
+  /* Keyboard focus: a soft neutral halo, the same on every small control. */
+  .checkbox:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .checkbox:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .checkmark {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 3;
+    color: var(--primary-foreground);
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--animation-duration-fast) ease,
+      transform var(--animation-duration-fast) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .checkbox:checked + .checkmark {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

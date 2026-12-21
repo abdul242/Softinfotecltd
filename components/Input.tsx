@@ -7,14 +7,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, ...props }, ref) => {
     return (
       <input
-   10	        ref={ref}
-   11	        className={`${styles.input} ${className || ""}`}
-   12	        {...props}
-   13	      />
-   14	    );
-   15	  }
-   16	);
-   17	
-   18	Input.displayName = "Input";
-   19	
+        ref={ref}
+        className={`${styles.input} ${className || ""}`}
+        {...props}
+      />
+    );
+  }
+);
 
+Input.displayName = "Input";

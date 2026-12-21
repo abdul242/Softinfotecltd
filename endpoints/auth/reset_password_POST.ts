@@ -7,99 +7,97 @@ import { generatePasswordHash } from "../../helpers/generatePasswordHash";
 
 const MAX_ATTEMPTS_PER_CODE = 5;
 
-   10	// Same function in request_password_reset_POST: keep the two in step.
-   11	function hashResetCode(userId: number, code: string): string {
-   12	  return createHash("sha256").update(`${userId}:${code}`).digest("hex");
-   13	}
-   14	
-   15	function invalidCode() {
-   16	  return new Response(
-   17	    superjson.stringify({
-   18	      message: "That code is wrong or has expired. Request a new one.",
-   19	    }),
-   20	    { status: 400, headers: { "Content-Type": "application/json" } }
-   21	  );
-   22	}
-   23	
-   24	export async function handle(request: Request) {
-   25	  try {
-   26	    const json = superjson.parse(await request.text());
-   27	    const { email, code, newPassword } = schema.parse(json);
-   28	    const normalizedEmail = email.trim().toLowerCase();
-   29	    const now = new Date();
-   30	
-   31	    const user = await db
-   32	      .selectFrom("users")
-   33	      .select(["id"])
-   34	      .where(sql`LOWER(users.email)`, "=", normalizedEmail)
-   35	      .orderBy("id")
-   36	      .executeTakeFirst();
-   37	    if (!user) return invalidCode();
-   38	
-   39	    const outcome = await db.transaction().execute(async (trx) => {
-   40	      const row = await trx
-   41	        .selectFrom("passwordResetCodes")
-   42	        .select(["id", "codeHash", "expiresAt", "attempts"])
-   43	        .where("userId", "=", user.id)
-   44	        .where("usedAt", "is", null)
-   45	        .orderBy("createdAt", "desc")
-   46	        .limit(1)
-   47	        .forUpdate()
-   48	        .executeTakeFirst();
-   49	
-   50	      if (
-   51	        !row ||
-   52	        new Date(row.expiresAt) <= now ||
-   53	        row.attempts >= MAX_ATTEMPTS_PER_CODE
-   54	      ) {
-   55	        return "invalid" as const;
-   56	      }
-   57	
-   58	      const expected = Buffer.from(row.codeHash, "hex");
-   59	      const actual = Buffer.from(hashResetCode(user.id, code.replace(/\s/g, "")), "hex");
-   60	      if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) {
-   61	        await trx
-   62	          .updateTable("passwordResetCodes")
-   63	          .set({ attempts: row.attempts + 1 })
-   64	          .where("id", "=", row.id)
-   65	          .execute();
-   66	        return "invalid" as const;
-   67	      }
-   68	
-   69	      const passwordHash = await generatePasswordHash(newPassword);
-   70	      await trx
-   71	        .insertInto("userPasswords")
-   72	        .values({ userId: user.id, passwordHash })
-   73	        .onConflict((oc) => oc.column("userId").doUpdateSet({ passwordHash }))
-   74	        .execute();
-   75	      await trx
-   76	        .updateTable("passwordResetCodes")
-   77	        .set({ usedAt: now })
-   78	        .where("id", "=", row.id)
-   79	        .execute();
-   80	      // Sign out everywhere, and lift a login lockout from earlier attempts.
-   81	      await trx.deleteFrom("sessions").where("userId", "=", user.id).execute();
-   82	      await trx
-   83	        .deleteFrom("loginAttempts")
-   84	        .where(sql`LOWER(email)`, "=", normalizedEmail)
-   85	        .where("success", "=", false)
-   86	        .execute();
-   87	      return "ok" as const;
-   88	    });
-   89	
-   90	    if (outcome === "invalid") return invalidCode();
-   91	    return new Response(superjson.stringify({ ok: true }), {
-   92	      headers: { "Content-Type": "application/json" },
-   93	    });
-   94	  } catch (error: unknown) {
-   95	    console.error("Password reset error:", error);
-   96	    const message =
-   97	      error instanceof Error ? error.message : "Could not reset the password";
-   98	    return new Response(superjson.stringify({ message }), {
-   99	      status: 400,
-  100	      headers: { "Content-Type": "application/json" },
-  101	    });
-  102	  }
-  103	}
-  104	
+// Same function in request_password_reset_POST: keep the two in step.
+function hashResetCode(userId: number, code: string): string {
+  return createHash("sha256").update(`${userId}:${code}`).digest("hex");
+}
 
+function invalidCode() {
+  return new Response(
+    superjson.stringify({
+      message: "That code is wrong or has expired. Request a new one.",
+    }),
+    { status: 400, headers: { "Content-Type": "application/json" } }
+  );
+}
+
+export async function handle(request: Request) {
+  try {
+    const json = superjson.parse(await request.text());
+    const { email, code, newPassword } = schema.parse(json);
+    const normalizedEmail = email.trim().toLowerCase();
+    const now = new Date();
+
+    const user = await db
+      .selectFrom("users")
+      .select(["id"])
+      .where(sql`LOWER(users.email)`, "=", normalizedEmail)
+      .orderBy("id")
+      .executeTakeFirst();
+    if (!user) return invalidCode();
+
+    const outcome = await db.transaction().execute(async (trx) => {
+      const row = await trx
+        .selectFrom("passwordResetCodes")
+        .select(["id", "codeHash", "expiresAt", "attempts"])
+        .where("userId", "=", user.id)
+        .where("usedAt", "is", null)
+        .orderBy("createdAt", "desc")
+        .limit(1)
+        .forUpdate()
+        .executeTakeFirst();
+
+      if (
+        !row ||
+        new Date(row.expiresAt) <= now ||
+        row.attempts >= MAX_ATTEMPTS_PER_CODE
+      ) {
+        return "invalid" as const;
+      }
+
+      const expected = Buffer.from(row.codeHash, "hex");
+      const actual = Buffer.from(hashResetCode(user.id, code.replace(/\s/g, "")), "hex");
+      if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) {
+        await trx
+          .updateTable("passwordResetCodes")
+          .set({ attempts: row.attempts + 1 })
+          .where("id", "=", row.id)
+          .execute();
+        return "invalid" as const;
+      }
+
+      const passwordHash = await generatePasswordHash(newPassword);
+      await trx
+        .insertInto("userPasswords")
+        .values({ userId: user.id, passwordHash })
+        .onConflict((oc) => oc.column("userId").doUpdateSet({ passwordHash }))
+        .execute();
+      await trx
+        .updateTable("passwordResetCodes")
+        .set({ usedAt: now })
+        .where("id", "=", row.id)
+        .execute();
+      // Sign out everywhere, and lift a login lockout from earlier attempts.
+      await trx.deleteFrom("sessions").where("userId", "=", user.id).execute();
+      await trx
+        .deleteFrom("loginAttempts")
+        .where(sql`LOWER(email)`, "=", normalizedEmail)
+        .where("success", "=", false)
+        .execute();
+      return "ok" as const;
+    });
+
+    if (outcome === "invalid") return invalidCode();
+    return new Response(superjson.stringify({ ok: true }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (error: unknown) {
+    console.error("Password reset error:", error);
+    const message =
+      error instanceof Error ? error.message : "Could not reset the password";
+    return new Response(superjson.stringify({ message }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}

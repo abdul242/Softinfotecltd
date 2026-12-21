@@ -7,68 +7,66 @@
     all: unset;
     position: relative;
     display: inline-flex;
-   10	    align-items: center;
-   11	    width: 36px;
-   12	    height: 2.25rem;
-   13	    cursor: pointer;
-   14	    -webkit-tap-highlight-color: transparent;
-   15	    flex-shrink: 0;
-   16	  }
-   17	
-   18	  /* The track. */
-   19	  .root::before {
-   20	    content: "";
-   21	    position: absolute;
-   22	    left: 0;
-   23	    top: 50%;
-   24	    width: 36px;
-   25	    height: 20px;
-   26	    margin-top: -10px;
-   27	    border-radius: var(--radius-full);
-   28	    background-color: var(--muted);
-   29	    transition:
-   30	      background-color var(--animation-duration-normal) ease,
-   31	      box-shadow var(--animation-duration-fast) ease;
-   32	  }
-   33	
-   34	  .root:hover::before {
-   35	    background-color: var(--muted-foreground);
-   36	  }
-   37	
-   38	  .root:focus-visible::before {
-   39	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-   40	  }
-   41	
-   42	  .root[data-state="checked"]::before {
-   43	    background-color: var(--primary);
-   44	  }
-   45	
-   46	  .root[data-state="checked"]:hover::before {
-   47	    background-color: color-mix(in srgb, var(--primary), black 10%);
-   48	  }
-   49	
-   50	  .thumb {
-   51	    position: relative;
-   52	    display: block;
-   53	    width: 16px;
-   54	    height: 16px;
-   55	    background-color: var(--card);
-   56	    border-radius: var(--radius-full);
-   57	    box-shadow: 0 1px 2px color-mix(in srgb, black 10%, transparent);
-   58	    transition: transform var(--animation-duration-normal)
-   59	      cubic-bezier(0.16, 1, 0.3, 1);
-   60	    transform: translateX(2px);
-   61	    will-change: transform;
-   62	  }
-   63	
-   64	  .root[data-state="checked"] .thumb {
-   65	    transform: translateX(18px);
-   66	  }
-   67	
-   68	  .root[data-disabled] {
-   69	    opacity: 0.5;
-   70	    cursor: not-allowed;
-   71	  }
-   72	}
-   73	
+    align-items: center;
+    width: 36px;
+    height: 2.25rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
 
+  /* The track. */
+  .root::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 36px;
+    height: 20px;
+    margin-top: -10px;
+    border-radius: var(--radius-full);
+    background-color: var(--muted);
+    transition:
+      background-color var(--animation-duration-normal) ease,
+      box-shadow var(--animation-duration-fast) ease;
+  }
+
+  .root:hover::before {
+    background-color: var(--muted-foreground);
+  }
+
+  .root:focus-visible::before {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .root[data-state="checked"]::before {
+    background-color: var(--primary);
+  }
+
+  .root[data-state="checked"]:hover::before {
+    background-color: color-mix(in srgb, var(--primary), black 10%);
+  }
+
+  .thumb {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--card);
+    border-radius: var(--radius-full);
+    box-shadow: 0 1px 2px color-mix(in srgb, black 10%, transparent);
+    transition: transform var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(2px);
+    will-change: transform;
+  }
+
+  .root[data-state="checked"] .thumb {
+    transform: translateX(18px);
+  }
+
+  .root[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

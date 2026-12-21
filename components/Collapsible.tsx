@@ -7,39 +7,37 @@ import styles from "./Collapsible.module.css";
 
 const Collapsible = CollapsiblePrimitive.Root;
 
-   10	interface CollapsibleTriggerProps
-   11	  extends React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Trigger> {
-   12	  icon?: React.ReactNode;
-   13	}
-   14	
-   15	const CollapsibleTrigger = React.forwardRef<
-   16	  React.ElementRef<typeof CollapsiblePrimitive.Trigger>,
-   17	  CollapsibleTriggerProps
-   18	>(({ className, children, ...props }, ref) => (
-   19	  <CollapsiblePrimitive.Trigger
-   20	    ref={ref}
-   21	    className={`${styles.trigger} ${className || ""}`}
-   22	    {...props}
-   23	  >
-   24	    {children}
-   25	  </CollapsiblePrimitive.Trigger>
-   26	));
-   27	CollapsibleTrigger.displayName = CollapsiblePrimitive.Trigger.displayName;
-   28	
-   29	const CollapsibleContent = React.forwardRef<
-   30	  React.ElementRef<typeof CollapsiblePrimitive.Content>,
-   31	  React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Content>
-   32	>(({ className, children, ...props }, ref) => (
-   33	  <CollapsiblePrimitive.Content
-   34	    ref={ref}
-   35	    className={`${styles.content} ${className || ""}`}
-   36	    {...props}
-   37	  >
-   38	    {children}
-   39	  </CollapsiblePrimitive.Content>
-   40	));
-   41	CollapsibleContent.displayName = CollapsiblePrimitive.Content.displayName;
-   42	
-   43	export { Collapsible, CollapsibleTrigger, CollapsibleContent };
-   44	
+interface CollapsibleTriggerProps
+  extends React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Trigger> {
+  icon?: React.ReactNode;
+}
 
+const CollapsibleTrigger = React.forwardRef<
+  React.ElementRef<typeof CollapsiblePrimitive.Trigger>,
+  CollapsibleTriggerProps
+>(({ className, children, ...props }, ref) => (
+  <CollapsiblePrimitive.Trigger
+    ref={ref}
+    className={`${styles.trigger} ${className || ""}`}
+    {...props}
+  >
+    {children}
+  </CollapsiblePrimitive.Trigger>
+));
+CollapsibleTrigger.displayName = CollapsiblePrimitive.Trigger.displayName;
+
+const CollapsibleContent = React.forwardRef<
+  React.ElementRef<typeof CollapsiblePrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Content>
+>(({ className, children, ...props }, ref) => (
+  <CollapsiblePrimitive.Content
+    ref={ref}
+    className={`${styles.content} ${className || ""}`}
+    {...props}
+  >
+    {children}
+  </CollapsiblePrimitive.Content>
+));
+CollapsibleContent.displayName = CollapsiblePrimitive.Content.displayName;
+
+export { Collapsible, CollapsibleTrigger, CollapsibleContent };

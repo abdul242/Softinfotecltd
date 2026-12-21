@@ -7,195 +7,193 @@
     animation: overlayShow var(--animation-duration-normal)
       cubic-bezier(0.16, 1, 0.3, 1);
   }
-   10	
-   11	  :global(.dark) .overlay {
-   12	    background-color: rgb(0 0 0 / 0.55);
-   13	  }
-   14	
-   15	  /* Same language as Dialog: a hairline edge, a soft deep shadow, a ghost
-   16	     close button and a tinted footer band. */
-   17	  .content {
-   18	    position: fixed;
-   19	    z-index: var(--z-overlay);
-   20	    display: flex;
-   21	    flex-direction: column;
-   22	    background-color: var(--popup);
-   23	    color: var(--popup-foreground);
-   24	    box-shadow: 0 24px 56px -16px rgb(0 0 0 / 0.32);
-   25	    transition: transform var(--animation-duration-normal)
-   26	      cubic-bezier(0.16, 1, 0.3, 1);
-   27	    overflow-y: auto;
-   28	  }
-   29	
-   30	  .top {
-   31	    top: 0;
-   32	    left: 0;
-   33	    right: 0;
-   34	    height: 80vh;
-   35	    max-height: 500px;
-   36	    border-bottom-left-radius: var(--radius-md);
-   37	    border-bottom-right-radius: var(--radius-md);
-   38	    animation: slideDownAndFade var(--animation-duration-normal)
-   39	      cubic-bezier(0.16, 1, 0.3, 1);
-   40	  }
-   41	
-   42	  .bottom {
-   43	    bottom: 0;
-   44	    left: 0;
-   45	    right: 0;
-   46	    height: 80vh;
-   47	    max-height: 500px;
-   48	    border-top-left-radius: var(--radius-md);
-   49	    border-top-right-radius: var(--radius-md);
-   50	    animation: slideUpAndFade var(--animation-duration-normal)
-   51	      cubic-bezier(0.16, 1, 0.3, 1);
-   52	  }
-   53	
-   54	  .left {
-   55	    top: 0;
-   56	    left: 0;
-   57	    bottom: 0;
-   58	    width: 100%;
-   59	    max-width: 400px;
-   60	    border-top-right-radius: var(--radius-md);
-   61	    border-bottom-right-radius: var(--radius-md);
-   62	    animation: slideRightAndFade var(--animation-duration-normal)
-   63	      cubic-bezier(0.16, 1, 0.3, 1);
-   64	  }
-   65	
-   66	  .right {
-   67	    top: 0;
-   68	    right: 0;
-   69	    bottom: 0;
-   70	    width: 100%;
-   71	    max-width: 400px;
-   72	    border-top-left-radius: var(--radius-md);
-   73	    border-bottom-left-radius: var(--radius-md);
-   74	    animation: slideLeftAndFade var(--animation-duration-normal)
-   75	      cubic-bezier(0.16, 1, 0.3, 1);
-   76	  }
-   77	
-   78	  .close {
-   79	    position: absolute;
-   80	    top: 14px;
-   81	    right: 14px;
-   82	    display: flex;
-   83	    align-items: center;
-   84	    justify-content: center;
-   85	    width: 2rem;
-   86	    height: 2rem;
-   87	    border-radius: var(--radius);
-   88	    background-color: transparent;
-   89	    color: var(--muted-foreground);
-   90	    border: none;
-   91	    cursor: pointer;
-   92	    transition:
-   93	      background-color var(--animation-duration-fast) ease,
-   94	      color var(--animation-duration-fast) ease;
-   95	  }
-   96	
-   97	  .close:hover {
-   98	    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
-   99	    color: var(--foreground);
-  100	  }
-  101	
-  102	  .close:focus-visible {
-  103	    outline: none;
-  104	    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
-  105	  }
-  106	
-  107	  .closeIcon {
-  108	    width: 1rem;
-  109	    height: 1rem;
-  110	  }
-  111	
-  112	  .header {
-  113	    display: flex;
-  114	    flex-direction: column;
-  115	    gap: 6px;
-  116	    padding: 20px 24px;
-  117	    padding-right: 56px;
-  118	    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
-  119	  }
-  120	
-  121	  .footer {
-  122	    display: flex;
-  123	    flex-direction: column;
-  124	    gap: 8px;
-  125	    margin-top: auto;
-  126	    padding: 14px 24px;
-  127	    border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
-  128	    background-color: color-mix(in srgb, var(--foreground) 3%, var(--popup));
-  129	  }
-  130	
-  131	  .title {
-  132	    margin: 0;
-  133	    font-family: var(--font-family-base);
-  134	    font-size: 1.0625rem;
-  135	    font-weight: 600;
-  136	    line-height: 1.35;
-  137	    letter-spacing: -0.01em;
-  138	    color: var(--popup-foreground);
-  139	  }
-  140	
-  141	  .description {
-  142	    margin: 0;
-  143	    font-size: 0.875rem;
-  144	    color: var(--muted-foreground);
-  145	    line-height: 1.5;
-  146	  }
-  147	
-  148	  @keyframes overlayShow {
-  149	    from {
-  150	      opacity: 0;
-  151	    }
-  152	    to {
-  153	      opacity: 1;
-  154	    }
-  155	  }
-  156	
-  157	  @keyframes slideUpAndFade {
-  158	    from {
-  159	      transform: translateY(100%);
-  160	    }
-  161	    to {
-  162	      transform: translateY(0);
-  163	    }
-  164	  }
-  165	
-  166	  @keyframes slideDownAndFade {
-  167	    from {
-  168	      transform: translateY(-100%);
-  169	    }
-  170	    to {
-  171	      transform: translateY(0);
-  172	    }
-  173	  }
-  174	
-  175	  @keyframes slideLeftAndFade {
-  176	    from {
-  177	      transform: translateX(100%);
-  178	    }
-  179	    to {
-  180	      transform: translateX(0);
-  181	    }
-  182	  }
-  183	
-  184	  @keyframes slideRightAndFade {
-  185	    from {
-  186	      transform: translateX(-100%);
-  187	    }
-  188	    to {
-  189	      transform: translateX(0);
-  190	    }
-  191	  }
-  192	
-  193	  @media (max-width: 640px) {
-  194	    .left,
-  195	    .right {
-  196	      max-width: 100%;
-  197	    }
-  198	  }
-  199	}
-  200	
 
+  :global(.dark) .overlay {
+    background-color: rgb(0 0 0 / 0.55);
+  }
+
+  /* Same language as Dialog: a hairline edge, a soft deep shadow, a ghost
+     close button and a tinted footer band. */
+  .content {
+    position: fixed;
+    z-index: var(--z-overlay);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--popup);
+    color: var(--popup-foreground);
+    box-shadow: 0 24px 56px -16px rgb(0 0 0 / 0.32);
+    transition: transform var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+  }
+
+  .top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80vh;
+    max-height: 500px;
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    animation: slideDownAndFade var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80vh;
+    max-height: 500px;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+    animation: slideUpAndFade var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .left {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 400px;
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    animation: slideRightAndFade var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 400px;
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+    animation: slideLeftAndFade var(--animation-duration-normal)
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius);
+    background-color: transparent;
+    color: var(--muted-foreground);
+    border: none;
+    cursor: pointer;
+    transition:
+      background-color var(--animation-duration-fast) ease,
+      color var(--animation-duration-fast) ease;
+  }
+
+  .close:hover {
+    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+    color: var(--foreground);
+  }
+
+  .close:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 9%, transparent);
+  }
+
+  .closeIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 24px;
+    padding-right: 56px;
+    border-bottom: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding: 14px 24px;
+    border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+    background-color: color-mix(in srgb, var(--foreground) 3%, var(--popup));
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--popup-foreground);
+  }
+
+  .description {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+  @keyframes overlayShow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUpAndFade {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDownAndFade {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideLeftAndFade {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideRightAndFade {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .left,
+    .right {
+      max-width: 100%;
+    }
+  }
+}
