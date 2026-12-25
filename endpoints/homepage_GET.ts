@@ -3,8 +3,8 @@ import { db } from "../helpers/db";
 import { getServerUserSession } from "../helpers/getServerUserSession";
 
 const defaults = {
-  headline: "Power your space.|Secure what matters.|Stay connected.",
-  intro: "Discover dependable backup power, CCTV and security, computers and business technology—supported by professional installation, maintenance and responsive technical support.",
+  headline: "Technology solutions|for homes & businesses",
+  intro: "Discover reliable backup power, CCTV and security, computers, networking and business technology. From product selection and professional installation to maintenance and technical support, we deliver technology solutions that work.",
   heroImage: "/_cdn/static/640e8b0f-a5cd-4742-b56e-da30fcf1cd95.png",
   phone: "+234 813 494 7144",
   email: "softinfotech22@gmail.com",
@@ -30,9 +30,12 @@ export async function handle(request: Request) {
     const content = setting?.value && typeof setting.value === "object" && !Array.isArray(setting.value)
       ? { ...defaults, ...(setting.value as Record<string, unknown>) }
       : defaults;
-    return new Response(superjson.stringify({ content, gallery }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60, stale-while-revalidate=300" } });
+    return new Response(superjson.stringify({ content, gallery }), { headers: { "Content-Type": "application/json", "Cache-Control": canManageMedia ? "private, no-store" : "public, max-age=60, stale-while-revalidate=300" } });
   } catch (error) {
     console.error("Homepage content unavailable", error);
-    return new Response(superjson.stringify({ content: defaults, gallery: [] }), { headers: { "Content-Type": "application/json" } });
+    return new Response(superjson.stringify({ error: "Homepage content is temporarily unavailable." }), {
+      status: 500,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
   }
 }

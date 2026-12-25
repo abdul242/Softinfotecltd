@@ -25,10 +25,14 @@ export async function handle(request: Request) {
       db.selectFrom("appSettings").select("value").where("key", "=", "invoice_tax_config").executeTakeFirst(),
       db.selectFrom("appSettings").select("value").where("key", "=", "email_from").executeTakeFirst()
     ]);
-    const paymentTotals = await Promise.all(invoices.map(async invoice => {
-      const total = await db.selectFrom("serviceReceipts").select(db.fn.sum("amountPaid").as("paid")).where("invoiceId", "=", invoice.id).executeTakeFirst();
-      return { invoiceId: String(invoice.id), amountPaid: Number(total?.paid ?? 0), balance: Math.max(0, Number(invoice.totalAmount) - Number(total?.paid ?? 0)) };
-    }));
+    const paidRows = invoices.length
+      ? await db.selectFrom("serviceReceipts").select(["invoiceId", db.fn.sum("amountPaid").as("paid")]).where("invoiceId", "in", invoices.map(invoice => invoice.id)).groupBy("invoiceId").execute()
+      : [];
+    const paidByInvoice = new Map(paidRows.map(row => [String(row.invoiceId), Number(row.paid ?? 0)]));
+    const paymentTotals = invoices.map(invoice => {
+      const amountPaid = paidByInvoice.get(String(invoice.id)) ?? 0;
+      return { invoiceId: String(invoice.id), amountPaid, balance: Math.max(0, Number(invoice.totalAmount) - amountPaid) };
+    });
     return new Response(superjson.stringify({ invoices, receipts, serviceRequests, customers, staff, paymentTotals, invoiceItems, costs, taxConfig: taxSetting?.value || { enabled: true, vatRate: 7.5 }, emailFrom: emailSetting?.value || "" }), { headers: { "Content-Type": "application/json" } });
   } catch (error) {
     console.error("Finance records failed", error);

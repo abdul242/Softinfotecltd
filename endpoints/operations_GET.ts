@@ -5,6 +5,9 @@ import { getServerUserSession } from "../helpers/getServerUserSession";
 export async function handle(request: Request) {
   try {
     const { user } = await getServerUserSession(request);
+    if (user.role === "sales") {
+      return new Response(superjson.stringify({ error: "Sales users do not have access to service operations." }), { status: 403, headers: { "Content-Type": "application/json" } });
+    }
     const isAdmin = user.role === "admin" || user.role === "super_admin";
     const isSupport = user.role === "engineer" || user.role === "support";
     const ownCustomer = user.role === "user" ? await db.selectFrom("customers").select("id").where("userId", "=", String(user.id)).executeTakeFirst() : null;
@@ -29,7 +32,7 @@ export async function handle(request: Request) {
     const [customers,categories,staff,slaPolicies,assets,subscriptions,contracts,projects,changeRequests,notifications] = await Promise.all([
       db.selectFrom("customers").selectAll().orderBy("createdAt","desc").limit(300).execute(),
       db.selectFrom("serviceCategories").selectAll().orderBy("name").execute(),
-      db.selectFrom("users").select(["id","displayName","email","role","accountCode","phone","address"]).where("role","in",["super_admin","admin","engineer","user"]).orderBy("displayName").execute(),
+      db.selectFrom("users").select(["id","displayName","email","role","accountCode","phone","address"]).where("role","in",["super_admin","admin","engineer","support","user"]).orderBy("displayName").execute(),
       db.selectFrom("slaPolicies as s").leftJoin("serviceCategories as c","s.categoryId","c.id").select(["s.id","s.name","s.priority","s.responseMinutes","s.resolutionMinutes","s.active","s.categoryId","c.name as categoryName"]).orderBy("s.name").execute(),
       db.selectFrom("assets").selectAll().orderBy("createdAt","desc").limit(300).execute(),
       db.selectFrom("dataSubscriptions as d").leftJoin("customers as c","d.customerId","c.id").select(["d.id","d.bundleName","d.provider","d.dataAllowance","d.renewalDate","d.active","d.reminderDays","d.customerId","c.name as customerName"]).orderBy("d.renewalDate").limit(300).execute(),
@@ -38,7 +41,7 @@ export async function handle(request: Request) {
       (user.role==="super_admin" ? db.selectFrom("dataChangeRequests as d").leftJoin("users as u","u.id","d.requestedBy").select(["d.id","d.entityType","d.entityId","d.beforeData","d.proposedData","d.reason","d.status","d.createdAt","u.displayName as requestedByName"]).where("d.status","=","pending").orderBy("d.createdAt","desc").limit(200).execute() : db.selectFrom("dataChangeRequests as d").leftJoin("users as u","u.id","d.requestedBy").select(["d.id","d.entityType","d.entityId","d.beforeData","d.proposedData","d.reason","d.status","d.createdAt","u.displayName as requestedByName"]).where("d.requestedBy","=",String(user.id)).orderBy("d.createdAt","desc").limit(200).execute()),
       db.selectFrom("notificationLogs").select(["id","userId","channel","message","status","createdAt","requestId","error"]).orderBy("createdAt","desc").limit(500).execute()
     ]);
-    return new Response(superjson.stringify({tasks,requests,customers,categories,staff,slaPolicies,assets,subscriptions,contracts,projects,changeRequests,notifications,canCreateSuperAdmin:user.role==="super_admin"||!staff.some(s=>s.role==="super_admin")}),{headers:{"Content-Type":"application/json"}});
+    return new Response(superjson.stringify({tasks,requests,customers,categories,staff,slaPolicies,assets,subscriptions,contracts,projects,changeRequests,notifications,canCreateSuperAdmin:user.role==="super_admin"}),{headers:{"Content-Type":"application/json"}});
   } catch(error) {
     console.error("Operations data failed",error);
     return new Response(superjson.stringify({error:"Unable to load operations data"}),{status:401,headers:{"Content-Type":"application/json"}});

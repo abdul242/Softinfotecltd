@@ -12,6 +12,6 @@ export interface User {
   displayName: string;
   avatarUrl: string | null;
   // adjust this as necessary
-  role: "super_admin" | "admin" | "engineer" | "support" | "user";
+  role: "super_admin" | "admin" | "engineer" | "sales" | "support" | "user";
   mustChangePassword?: boolean;
 }

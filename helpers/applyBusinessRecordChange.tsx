@@ -1,5 +1,6 @@
 import { db } from "./db";
 import { calculateInvoiceTotals } from "./invoiceMath";
+import { isSafeExternalUrl } from "./isSafeExternalUrl";
 
 const fields: Record<string, { allowed: string[]; dates?: string[]; numbers?: string[]; booleans?: string[] }> = {
   customers: { allowed: ["name", "email", "phone", "company", "address", "contactPerson", "customerType", "status"] },
@@ -40,6 +41,11 @@ export async function applyBusinessRecordChange(entityType: string, entityId: st
     else if (config.numbers?.includes(key)) normalized[key] = value === "" || value === null ? null : Number(value);
     else if (config.booleans?.includes(key)) normalized[key] = value === true || value === "true";
     else normalized[key] = value === null ? null : String(value);
+  }
+  if (entityType === "homepageGallery" && normalized.targetUrl !== undefined) {
+    const targetUrl = String(normalized.targetUrl ?? "").trim();
+    if (targetUrl && !isSafeExternalUrl(targetUrl)) throw new Error("Target links must use HTTP or HTTPS.");
+    normalized.targetUrl = targetUrl || null;
   }
   if (entityType === "projects" && normalized.progressPercent !== undefined && (Number(normalized.progressPercent) < 0 || Number(normalized.progressPercent) > 100)) throw new Error("Project progress must be between 0 and 100.");
   if (entityType === "serviceRequests" && normalized.priority !== undefined && !["low", "normal", "high", "critical"].includes(String(normalized.priority))) throw new Error("Invalid service priority.");

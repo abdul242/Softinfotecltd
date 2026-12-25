@@ -1,8 +1,9 @@
 .page {
-  --navy: #0b2340;
-  --blue: #1769d2;
-  --ink: #14283e;
-  --muted: #64758a;
+  --navy: #10243a;
+  --blue: #2563eb;
+  --teal: #0d9488;
+  --ink: #1e293b;
+  --muted: #64748b;
   overflow: hidden;
   background: #fff;
   color: var(--ink);
@@ -148,6 +149,12 @@
 .primary {
   background: var(--blue);
   color: #fff;
+}
+
+.headerWhatsApp {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .menuToggle,
@@ -490,7 +497,7 @@
   position: fixed;
   z-index: 50;
   right: 20px;
-  bottom: 18px;
+  bottom: 72px;
   max-width: min(440px, calc(100vw - 28px));
   padding: 12px 13px;
   display: flex;
@@ -784,6 +791,184 @@
   font-size: 11px;
 }
 
+.productCard > .categoryAction,
+.categoryActions .categoryAction,
+.serviceCard > button {
+  margin-top: auto;
+  padding: 18px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  text-align: left;
+}
+
+.categoryActions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+
+.categoryActions .categoryAction {
+  margin: 0;
+  padding: 0;
+}
+
+.categoryBrowse {
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #eaf0f6, #dce8f3);
+  color: #507390;
+}
+
+.catalogStatus,
+.catalogError {
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.catalogStatus {
+  background: #f1f5f9;
+  color: #53657a;
+}
+
+.catalogError {
+  background: #fff3f1;
+  color: #a33b31;
+}
+
+.featuredCatalog {
+  margin-top: 46px;
+}
+
+.catalogHeading {
+  margin-bottom: 19px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.catalogHeading h3 {
+  margin: 8px 0 0;
+  color: var(--navy);
+  font-family: var(--font-family-display);
+  font-size: 27px;
+}
+
+.catalogFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.catalogFilters label {
+  display: grid;
+  gap: 5px;
+  color: #52657a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.catalogFilters input,
+.catalogFilters select {
+  min-width: 180px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #d6e0eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #23384e;
+  font: inherit;
+}
+
+.productPrice {
+  padding-top: 12px;
+  color: #173a5f;
+  font-size: 13px;
+}
+
+.availability {
+  margin-top: 5px;
+  color: #597084;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.productDetails {
+  width: 100%;
+  margin-top: 12px;
+  border-top: 1px solid #e8eef5;
+  color: #53657a;
+  font-size: 11px;
+}
+
+.productDetails summary {
+  padding: 10px 0;
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.productDetails dl {
+  margin: 0;
+}
+
+.productDetails dl > div {
+  padding: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid #edf1f5;
+}
+
+.productDetails dt {
+  font-weight: 700;
+}
+
+.productDetails dd {
+  margin: 0;
+  text-align: right;
+}
+
+.whatsappProduct {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #188461;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .services {
   background: #fff;
 }
@@ -844,6 +1029,11 @@
   font-size: 10px;
   font-weight: 750;
   text-decoration: none;
+}
+
+.serviceCard > button {
+  margin-top: 15px;
+  padding-top: 0;
 }
 
 .why {
@@ -949,11 +1139,167 @@
   text-decoration: none;
 }
 
+.cta button {
+  min-height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #fff;
+  color: #0b3766;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
 .cta a + a {
   background: transparent;
   color: #fff;
 }
 
+.cta button + a {
+  background: #ffffff18;
+  color: #fff;
+}
+
+.enquiryOverlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: #071b31b8;
+}
+
+.enquiryDialog {
+  position: relative;
+  width: min(100%, 650px);
+  max-height: calc(100dvh - 36px);
+  padding: 28px;
+  overflow-y: auto;
+  border: 1px solid #e3eaf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 80px #06172d55;
+}
+
+.enquiryDialog h2 {
+  margin: 7px 0;
+  color: var(--navy);
+  font-family: var(--font-family-display);
+  font-size: 30px;
+}
+
+.enquiryContext {
+  margin: 0 0 17px;
+  color: #607287;
+  font-size: 12px;
+}
+
+.enquiryContext b {
+  color: #173a5f;
+}
+
+.enquiryClose {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #52657a;
+  cursor: pointer;
+}
+
+.enquiryForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.enquiryForm label {
+  display: grid;
+  gap: 5px;
+  color: #43566c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.enquiryForm input,
+.enquiryForm select,
+.enquiryForm textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #d6e0eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.enquiryFull,
+.enquiryForm > .catalogError,
+.enquiryForm > button {
+  grid-column: 1 / -1;
+}
+
+.enquiryForm > button {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.enquirySuccess {
+  padding: 26px 8px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #16704d;
+  text-align: center;
+}
+
+.enquirySuccess h2 {
+  margin: 0;
+}
+
+.enquirySuccess p {
+  margin: 0;
+  color: #586d81;
+  font-size: 12px;
+}
+
+.enquirySuccess button {
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
 .footer {
   max-width: 1280px;
   margin: 0 auto;
@@ -1006,13 +1352,19 @@
 }
 
 .announcement a:focus-visible,
+.announcement button:focus-visible,
 .nav a:focus-visible,
+.nav button:focus-visible,
 .header a:focus-visible,
+.header button:focus-visible,
 .hero a:focus-visible,
 .hero button:focus-visible,
 .productCard:focus-visible,
 .serviceCard a:focus-visible,
+.serviceCard button:focus-visible,
 .cta a:focus-visible,
+.cta button:focus-visible,
+.enquiryDialog button:focus-visible,
 .footer a:focus-visible,
 .menuToggle:focus-visible,
 .installBanner button:focus-visible {
@@ -1149,7 +1501,8 @@
     gap: 9px;
   }
 
-  .mobileNavActions a {
+  .mobileNavActions a,
+  .mobileNavActions button {
     min-height: 46px;
     padding: 0 13px;
     display: flex;
@@ -1162,6 +1515,14 @@
     font-size: 11px;
     font-weight: 750;
     text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobileNavActions button {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+    font-family: inherit;
   }
 
   .mobileNavActions a + a {
@@ -1195,7 +1556,8 @@
     grid-template-columns: 1fr;
   }
 
-  .heroActions a {
+  .heroActions a,
+  .heroActions button {
     width: 100%;
   }
 
@@ -1295,6 +1657,34 @@
     grid-template-columns: 1fr;
   }
 
+  .catalogHeading {
+    display: block;
+  }
+
+  .catalogFilters {
+    margin-top: 14px;
+  }
+
+  .catalogFilters label,
+  .catalogFilters input,
+  .catalogFilters select {
+    width: 100%;
+  }
+
+  .enquiryDialog {
+    padding: 23px 18px;
+  }
+
+  .enquiryForm {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiryFull,
+  .enquiryForm > .catalogError,
+  .enquiryForm > button {
+    grid-column: auto;
+  }
+
   .productCard {
     padding: 21px;
   }
@@ -1350,7 +1740,7 @@
 
   .installBanner {
     right: 10px;
-    bottom: 10px;
+    bottom: 68px;
     left: 10px;
     max-width: none;
   }

@@ -27,7 +27,7 @@ export type Numeric = ColumnType<string, number | string, number | string>;
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
-export type UserRole = "admin" | "engineer" | "super_admin" | "support" | "user";
+export type UserRole = "admin" | "engineer" | "sales" | "super_admin" | "support" | "user";
 
 export interface AppSettings {
   key: string;
@@ -171,6 +171,38 @@ export interface NotificationLogs {
   userId: Int8 | null;
 }
 
+export interface ProductCategories {
+  active: Generated<boolean>;
+  createdAt: Generated<Timestamp>;
+  description: string | null;
+  id: Generated<Int8>;
+  imageUrl: string | null;
+  name: string;
+  slug: string;
+  sortOrder: Generated<number>;
+  updatedAt: Generated<Timestamp>;
+}
+
+export interface Products {
+  active: Generated<boolean>;
+  availability: Generated<string>;
+  categoryId: Int8;
+  createdAt: Generated<Timestamp>;
+  currency: Generated<string>;
+  description: string;
+  id: Generated<Int8>;
+  imageAlt: string | null;
+  imageUrl: string | null;
+  name: string;
+  price: Numeric | null;
+  published: Generated<boolean>;
+  slug: string;
+  sortOrder: Generated<number>;
+  specifications: Generated<Json>;
+  stockQuantity: number | null;
+  updatedAt: Generated<Timestamp>;
+}
+
 export interface PasswordResetCodes {
   attempts: Generated<number>;
   codeHash: string;
@@ -224,6 +256,28 @@ export interface ServiceCategories {
   name: string;
 }
 
+export interface SalesEnquiries {
+  assignedTo: number | null;
+  categoryId: Int8 | null;
+  contactName: string;
+  createdAt: Generated<Timestamp>;
+  email: string;
+  id: Generated<Int8>;
+  interestLabel: string;
+  interestType: string;
+  organization: string | null;
+  phone: string;
+  preferredContactMethod: string;
+  productId: Int8 | null;
+  quotedAmount: Numeric | null;
+  reference: string;
+  requirements: string;
+  salesNotes: string | null;
+  serviceId: Int8 | null;
+  status: Generated<string>;
+  updatedAt: Generated<Timestamp>;
+}
+
 export interface ServiceCompletionConfirmations {
   createdAt: Generated<Timestamp>;
   customerId: Int8;
@@ -275,6 +329,18 @@ export interface ServiceReceipts {
   receiptNumber: string;
   receivedBy: Int8 | null;
   serviceRequestId: Int8;
+}
+
+export interface SolutionServices {
+  active: Generated<boolean>;
+  createdAt: Generated<Timestamp>;
+  description: string;
+  iconKey: Generated<string>;
+  id: Generated<Int8>;
+  name: string;
+  slug: string;
+  sortOrder: Generated<number>;
+  updatedAt: Generated<Timestamp>;
 }
 
 export interface ServiceRequests {
@@ -384,14 +450,18 @@ export interface DB {
   notificationDispatches: NotificationDispatches;
   notificationLogs: NotificationLogs;
   passwordResetCodes: PasswordResetCodes;
+  productCategories: ProductCategories;
+  products: Products;
   projectMilestones: ProjectMilestones;
   projects: Projects;
   pushSubscriptions: PushSubscriptions;
+  salesEnquiries: SalesEnquiries;
   serviceCategories: ServiceCategories;
   serviceCompletionConfirmations: ServiceCompletionConfirmations;
   serviceInvoiceItems: ServiceInvoiceItems;
   serviceInvoices: ServiceInvoices;
   serviceReceipts: ServiceReceipts;
+  solutionServices: SolutionServices;
   serviceRequests: ServiceRequests;
   sessions: Sessions;
   slaAlertEvents: SlaAlertEvents;
@@ -404,7 +474,7 @@ export interface DB {
 
 
 // Use these for zod schema enums or other purposes, since the kysely enums are just types
-export const UserRoleArrayValues: [UserRole, ...UserRole[]] = ["admin","engineer","super_admin","support","user"];
+export const UserRoleArrayValues: [UserRole, ...UserRole[]] = ["admin","engineer","sales","super_admin","support","user"];
 // Table/column names whose snake_case spelling kysely's default CamelCasePlugin
 // cannot recover from the camelCase name used in code (an underscore directly
 // before a digit, e.g. reminder_48h_sent ⇄ reminder48hSent). The db helper's

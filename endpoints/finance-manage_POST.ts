@@ -6,6 +6,7 @@ import { getServerUserSession } from "../helpers/getServerUserSession";
 import { sendBusinessNotification } from "../helpers/sendBusinessNotification";
 import { calculateInvoiceTotals } from "../helpers/invoiceMath";
 import { getHttpErrorStatus } from "../helpers/httpErrors";
+import { isSafeExternalUrl } from "../helpers/isSafeExternalUrl";
 
 const base = z.object({ action: z.enum(["invoice.create", "receipt.create", "cost.create", "gallery.add", "gallery.remove", "settings.emailFrom", "settings.homepage", "settings.vat"]), payload: z.record(z.string(), z.unknown()) });
 const code = (prefix: string) => `SIT-${prefix}-${new Date().getFullYear()}-${randomBytes(4).toString("hex").toUpperCase()}`;
@@ -46,16 +47,22 @@ export async function handle(request: Request) {
       }
       const receiptNumber = code("RCT");
       const receipt = await db.transaction().execute(async trx => {
+        let invoiceTotalAmount: number | null = null;
         if (invoice) {
-          const paid = await trx.selectFrom("serviceReceipts").select(db.fn.sum("amountPaid").as("paid")).where("invoiceId", "=", invoice!.id).executeTakeFirst();
-          const outstanding = Number(invoice!.totalAmount) - Number(paid?.paid ?? 0);
+          const lockedInvoice = await trx.selectFrom("serviceInvoices").select(["id", "totalAmount", "status"]).where("id", "=", invoice.id).forUpdate().executeTakeFirst();
+          if (!lockedInvoice) throw new Error("Invoice no longer exists.");
+          if (lockedInvoice.status === "void") throw new Error("Payments cannot be added to a void invoice.");
+          invoiceTotalAmount = Number(lockedInvoice.totalAmount);
+          const paid = await trx.selectFrom("serviceReceipts").select(db.fn.sum("amountPaid").as("paid")).where("invoiceId", "=", lockedInvoice.id).executeTakeFirst();
+          const outstanding = invoiceTotalAmount - Number(paid?.paid ?? 0);
           if (x.amountPaid > outstanding + 0.001) throw new Error("Payment exceeds the outstanding invoice balance.");
         }
         const created = await trx.insertInto("serviceReceipts").values({ receiptNumber, invoiceId: invoice?.id ?? null, serviceRequestId: requestRow.id, customerId: requestRow.customerId!, amountPaid: x.amountPaid, paymentMethod: x.paymentMethod, paymentReference: x.paymentReference || null, receivedBy: user.id }).returning(["id", "receiptNumber", "amountPaid", "createdAt"]).executeTakeFirstOrThrow();
         if (invoice) {
+          if (invoiceTotalAmount === null) throw new Error("Invoice state could not be verified.");
           const paidNow = await trx.selectFrom("serviceReceipts").select(db.fn.sum("amountPaid").as("paid")).where("invoiceId", "=", invoice.id).executeTakeFirst();
           const newPaid = Number(paidNow?.paid ?? 0);
-          await trx.updateTable("serviceInvoices").set({ status: newPaid >= Number(invoice.totalAmount) ? "paid" : "partially_paid" }).where("id", "=", invoice.id).execute();
+          await trx.updateTable("serviceInvoices").set({ status: newPaid >= invoiceTotalAmount ? "paid" : "partially_paid" }).where("id", "=", invoice.id).execute();
         }
         return created;
       });
@@ -65,7 +72,7 @@ export async function handle(request: Request) {
       const row = await db.insertInto("businessCosts").values({ costReference: code("CST"), category: x.category, description: x.description, amount: x.amount, incurredOn: new Date(x.incurredOn), vendor: x.vendor || null, notes: x.notes || null, createdBy: user.id }).returning(["id", "costReference"]).executeTakeFirstOrThrow();
       result = { ok: true, id: String(row.id), documentNumber: row.costReference };
     } else if (action === "gallery.add") {
-      const x = z.object({ imageUrl: z.string().trim().min(1).max(2000).refine(value => value.startsWith("https://") || value.startsWith("/_cdn/"), "Media must be an HTTPS URL or a Floot uploaded asset path"), mediaType: z.enum(["image","video"]).default("image"), caption: z.string().max(200).optional(), altText: z.string().trim().min(3).max(200), targetUrl: z.string().url().optional().or(z.literal("")), sortOrder: z.coerce.number().int().min(0).max(10000).optional() }).parse(payload);
+      const x = z.object({ imageUrl: z.string().trim().min(1).max(2000).refine(value => value.startsWith("https://") || value.startsWith("/_cdn/"), "Media must be an HTTPS URL or a Floot uploaded asset path"), mediaType: z.enum(["image","video"]).default("image"), caption: z.string().max(200).optional(), altText: z.string().trim().min(3).max(200), targetUrl: z.string().trim().url().refine(isSafeExternalUrl, "Target links must use HTTP or HTTPS.").optional().or(z.literal("")), sortOrder: z.coerce.number().int().min(0).max(10000).optional() }).parse(payload);
       const row = await db.insertInto("homepageGallery").values({ imageUrl: x.imageUrl, mediaType: x.mediaType, caption: x.caption || null, altText: x.altText, targetUrl: x.targetUrl || null, sortOrder: x.sortOrder ?? 0, uploadedBy: user.id, active: true }).returning("id").executeTakeFirstOrThrow();
       result = { ok: true, id: String(row.id) };
     } else if (action === "gallery.remove") {

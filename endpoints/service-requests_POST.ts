@@ -8,6 +8,12 @@ import { schema } from "./service-requests_POST.schema";
 export async function handle(request: Request) {
   try {
     const { user } = await getServerUserSession(request);
+    if (user.role === "sales") {
+      return new Response(superjson.stringify({ error: "Sales users must use the commercial enquiry workflow." }), {
+        status: 403,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
     const input = schema.parse(superjson.parse(await request.text()));
     const category = await db.selectFrom("serviceCategories").select("id").where("name", "=", input.categoryName).where("active", "=", true).executeTakeFirst();
     if (!category) return new Response(superjson.stringify({ error: "Select an active service category" }), { status: 400 });

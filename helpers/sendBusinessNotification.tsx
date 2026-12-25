@@ -2,7 +2,7 @@ import { db } from "./db";
 import { sendEmail } from "@floot/email";
 import { sendPushNotifications } from "@floot/push";
 
-type Notice = { userId?: string | number | bigint | null; requestId?: string | number | bigint | null; phone?: string | null; email?: string | null; subject: string; message: string; sensitive?: boolean };
+type Notice = { userId?: string | number | bigint | null; requestId?: string | number | bigint | null; phone?: string | null; email?: string | null; subject: string; message: string; url?: string; sensitive?: boolean };
 
 export async function sendBusinessNotification(input: Notice) {
   const user = input.userId ? await db.selectFrom("users").select(["email", "phone"]).where("id", "=", Number(input.userId)).executeTakeFirst() : undefined;
@@ -25,7 +25,7 @@ export async function sendBusinessNotification(input: Notice) {
         const sent = await sendPushNotifications(subscriptions.map(row => row.subscription as any), {
           title: input.subject.slice(0, 120),
           body: input.sensitive ? "Your account is ready. Open the portal and check your secure account message for sign-in details." : input.message.slice(0, 240),
-          url: "/",
+          url: input.url || "/",
           icon: "/_cdn/static/05fe1c67-a1c7-4a4a-a363-1ea4ccb8e98e-soft-information-technology-logo.png",
           tag: `sit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
           urgency: "high",

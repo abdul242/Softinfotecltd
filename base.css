@@ -19,21 +19,21 @@
   --spacing-20: 5rem;
 }
 :root {
-  --background: #f4f6f9; --foreground: #172235;
-  --surface: #eaf0f6; --surface-foreground: #172235;
-  --sidebar: #111d30; --sidebar-foreground: #edf3fb;
-  --card: #ffffff; --card-foreground: #172235;
-  --popup: #ffffff; --popup-foreground: #172235;
-  --primary: #1769d2; --primary-foreground: #ffffff;
-  --secondary: #dce8f7; --secondary-foreground: #174d91;
-  --accent: #e7f0fc; --accent-foreground: #1559ad;
-  --muted: #edf1f6; --muted-foreground: #66758a;
-  --success: #16845b; --success-foreground: #ffffff;
+  --background: #f8fafc; --foreground: #1e293b;
+  --surface: #f1f5f9; --surface-foreground: #1e293b;
+  --sidebar: #10243a; --sidebar-foreground: #edf3fb;
+  --card: #ffffff; --card-foreground: #1e293b;
+  --popup: #ffffff; --popup-foreground: #1e293b;
+  --primary: #2563eb; --primary-foreground: #ffffff;
+  --secondary: #dbeafe; --secondary-foreground: #1e40af;
+  --accent: #ccfbf1; --accent-foreground: #0f766e;
+  --muted: #edf2f7; --muted-foreground: #64748b;
+  --success: #0d9488; --success-foreground: #ffffff;
   --error: #c43d4b; --error-foreground: #ffffff;
-  --warning: #c47a17; --warning-foreground: #ffffff;
-  --info: #2479bd; --info-foreground: #ffffff;
-  --info-hover: #1c68a6; --info-active: #15588f;
-  --border: #dce3ec;
+  --warning: #f59e0b; --warning-foreground: #1e293b;
+  --info: #2563eb; --info-foreground: #ffffff;
+  --info-hover: #1d4ed8; --info-active: #1e40af;
+  --border: #dbe3ec;
   --font-family-base: "IBM Plex Sans", sans-serif;
   --font-family-display: "Instrument Serif", serif;
   --font-family-monospace: "IBM Plex Mono", monospace;
@@ -41,10 +41,10 @@
   --shadow: 0 1px 3px rgba(18,35,58,.05);
   --shadow-md: 0 8px 24px rgba(18,35,58,.08);
   --shadow-lg: 0 18px 48px rgba(18,35,58,.13);
-  --shadow-focus: 0 0 0 3px rgba(23,105,210,.18);
+  --shadow-focus: 0 0 0 3px rgba(37,99,235,.18);
   --radius-sm: 5px; --radius: 8px; --radius-md: 11px; --radius-lg: 16px; --radius-full: 9999px;
   --animation-duration-fast: 140ms; --animation-duration-normal: 220ms; --animation-duration-slow: 320ms;
-  --chart-color-1: #1769d2; --chart-color-2: #4b91d9; --chart-color-3: #16845b; --chart-color-4: #c47a17; --chart-color-5: #7a68b5;
+  --chart-color-1: #2563eb; --chart-color-2: #0d9488; --chart-color-3: #16845b; --chart-color-4: #f59e0b; --chart-color-5: #7a68b5;
 }
 .dark {
   --background: #0e1725; --foreground: #e8eef6;

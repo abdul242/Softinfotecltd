@@ -9,7 +9,7 @@ import { getHttpErrorStatus } from "../../helpers/httpErrors";
 import { z } from "zod";
 
 const inputSchema = z.object({
-  accountType: z.enum(["customer", "engineer", "admin", "super_admin"]),
+  accountType: z.enum(["customer", "engineer", "sales", "admin", "super_admin"]),
   customerType: z.enum(["individual", "organization"]).optional(),
   name: z.string().trim().min(2).max(160),
   email: z.string().trim().email().max(200),
@@ -28,17 +28,14 @@ export async function handle(request: Request) {
     const { user: actor } = await getServerUserSession(request);
     if (actor.role !== "admin" && actor.role !== "super_admin") return new Response(superjson.stringify({ error: "Administrator access required" }), { status: 403 });
     const input = inputSchema.parse(superjson.parse(await request.text()));
-    if (input.accountType === "super_admin" && actor.role !== "super_admin") {
-      const existingSuperAdmin = await db.selectFrom("users").select("id").where("role", "=", "super_admin").executeTakeFirst();
-      if (existingSuperAdmin) return new Response(superjson.stringify({ error: "Only a Super Admin can create another Super Admin account." }), { status: 403 });
-    }
+    if (input.accountType === "super_admin" && actor.role !== "super_admin") return new Response(superjson.stringify({ error: "Only a Super Admin can create another Super Admin account." }), { status: 403 });
     const email = input.email.toLowerCase();
     const existing = await db.selectFrom("users").select("id").where("email", "=", email).executeTakeFirst();
     if (existing) return new Response(superjson.stringify({ error: "An account already exists for this email address." }), { status: 409 });
 
     const temporaryPassword = randomBytes(12).toString("base64url") + "A7!";
     const passwordHash = await generatePasswordHash(temporaryPassword);
-    const accountCode = makeCode(input.accountType === "customer" ? "CUS" : input.accountType === "engineer" ? "ENG" : "ADM");
+    const accountCode = makeCode(input.accountType === "customer" ? "CUS" : input.accountType === "engineer" ? "ENG" : input.accountType === "sales" ? "SAL" : "ADM");
     const result = await db.transaction().execute(async trx => {
       const createdUser = await trx.insertInto("users").values({
         displayName: input.name, email, phone: input.phone, address: input.address, accountCode,

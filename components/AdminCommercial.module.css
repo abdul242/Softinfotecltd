@@ -1,0 +1,303 @@
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intro span {
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.intro h2 {
+  margin: 7px 0;
+  color: #10243a;
+  font-size: 20px;
+}
+
+.intro p,
+.panelHead span {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs button,
+.tableWrap button,
+.formActions button,
+.progress > button {
+  min-height: 34px;
+  padding: 7px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d6e0eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #233b55;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"],
+.formActions button[type="submit"],
+.progress > button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e0e7ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 14px #10243a0a;
+}
+
+.panelHead {
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panelHead h3 {
+  margin: 0;
+  color: #10243a;
+  font-size: 15px;
+}
+
+.form {
+  margin-bottom: 20px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border: 1px solid #e5ebf2;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.form label,
+.progress label {
+  display: grid;
+  gap: 5px;
+  color: #43566c;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.form input,
+.form textarea,
+.form select,
+.progress input,
+.progress textarea,
+.progress select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #d6e0eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.form textarea,
+.progress textarea {
+  resize: vertical;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.checkbox {
+  display: flex !important;
+  align-items: center;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tableWrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tableWrap th,
+.tableWrap td {
+  min-width: 100px;
+  padding: 11px 9px;
+  border-bottom: 1px solid #e9eef4;
+  color: #43566c;
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.tableWrap th {
+  color: #718198;
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.tableWrap td b,
+.tableWrap td small {
+  display: block;
+}
+
+.tableWrap td b {
+  color: #1e344d;
+}
+
+.tableWrap td small {
+  margin-top: 4px;
+  color: #738296;
+  overflow-wrap: anywhere;
+}
+
+.tableWrap td button {
+  margin: 0 5px 5px 0;
+}
+
+.tableWrap td button svg {
+  flex: none;
+}
+
+.tableWrap td b svg {
+  display: inline;
+  vertical-align: middle;
+}
+
+.metrics {
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metrics article {
+  padding: 13px;
+  display: grid;
+  gap: 6px;
+  border: 1px solid #e5ebf2;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.metrics span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.metrics b {
+  color: #10243a;
+  font-size: 20px;
+}
+
+.requirements {
+  min-width: 180px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  min-width: 190px;
+}
+
+.progress label {
+  margin-bottom: 8px;
+}
+
+.notice,
+.error,
+.empty,
+.loading {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e8f6ef;
+  color: #166344;
+}
+
+.notice button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.helper {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.error {
+  background: #fff0f0;
+  color: #a32835;
+}
+
+.empty,
+.loading {
+  color: #64748b;
+  background: #f8fafc;
+}
+
+@media (max-width: 760px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

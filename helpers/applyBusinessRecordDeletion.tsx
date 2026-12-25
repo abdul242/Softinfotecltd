@@ -59,26 +59,27 @@ export async function applyBusinessRecordDeletion(entityType: string, entityId: 
       if (paid) { await t.updateTable("serviceInvoices").set({ status: "void" }).where("id", "=", entityId).execute(); action = "voided"; }
       else { await t.deleteFrom("serviceInvoiceItems").where("invoiceId", "=", entityId).execute(); await t.deleteFrom("serviceInvoices").where("id", "=", entityId).execute(); }
     } else if (entityType === "serviceInvoiceItems") {
+      const invoiceId = String(current.invoiceId);
+      const invoice = await t.selectFrom("serviceInvoices").select(["discountAmount", "vatRate"]).where("id", "=", invoiceId).forUpdate().executeTakeFirst();
+      if (!invoice) throw new Error("The linked invoice no longer exists.");
       const receipt = await t.selectFrom("serviceReceipts as r").innerJoin("serviceInvoices as i", "i.id", "r.invoiceId").innerJoin("serviceInvoiceItems as item", "item.invoiceId", "i.id").select("r.id").where("item.id", "=", entityId).executeTakeFirst();
       if (receipt) throw new Error("An invoice item with recorded payments cannot be deleted. Void and reissue the invoice instead.");
-      const invoiceId = String(current.invoiceId);
       await t.deleteFrom("serviceInvoiceItems").where("id", "=", entityId).execute();
       const items = await t.selectFrom("serviceInvoiceItems").select(db.fn.sum("lineTotal").as("subtotal")).where("invoiceId", "=", invoiceId).executeTakeFirst();
-      const invoice = await t.selectFrom("serviceInvoices").select(["discountAmount", "vatRate"]).where("id", "=", invoiceId).executeTakeFirst();
       const subtotal = Number(items?.subtotal || 0);
-      if (invoice) {
-        const totals = calculateInvoiceTotals([{ quantity: 1, unitPrice: subtotal }], Number(invoice.discountAmount || 0), { enabled: true, vatRate: Number(invoice.vatRate || 0) });
-        await t.updateTable("serviceInvoices").set(totals).where("id", "=", invoiceId).execute();
-      }
+      const totals = calculateInvoiceTotals([{ quantity: 1, unitPrice: subtotal }], Number(invoice.discountAmount || 0), { enabled: true, vatRate: Number(invoice.vatRate || 0) });
+      await t.updateTable("serviceInvoices").set(totals).where("id", "=", invoiceId).execute();
     } else if (entityType === "serviceReceipts") {
-      await t.deleteFrom("serviceReceipts").where("id", "=", entityId).execute();
       if (current.invoiceId) {
+        const invoice = await t.selectFrom("serviceInvoices").select(["totalAmount", "status"]).where("id", "=", current.invoiceId).forUpdate().executeTakeFirst();
+        if (!invoice) throw new Error("The linked invoice no longer exists.");
+        await t.deleteFrom("serviceReceipts").where("id", "=", entityId).execute();
         const paid = await t.selectFrom("serviceReceipts").select(db.fn.sum("amountPaid").as("paid")).where("invoiceId", "=", current.invoiceId).executeTakeFirst();
-        const invoice = await t.selectFrom("serviceInvoices").select("totalAmount").where("id", "=", current.invoiceId).executeTakeFirst();
         const amount = Number(paid?.paid || 0);
         const total = Number(invoice?.totalAmount || 0);
-        await t.updateTable("serviceInvoices").set({ status: amount >= total ? "paid" : amount > 0 ? "partially_paid" : "issued" }).where("id", "=", current.invoiceId).execute();
-      }
+        const status = invoice.status === "void" ? "void" : amount > 0 && amount >= total ? "paid" : amount > 0 ? "partially_paid" : "issued";
+        await t.updateTable("serviceInvoices").set({ status }).where("id", "=", current.invoiceId).execute();
+      } else await t.deleteFrom("serviceReceipts").where("id", "=", entityId).execute();
     } else if (entityType === "businessCosts" || entityType === "assets" || entityType === "taskComments" || entityType === "projectMilestones") {
       await t.deleteFrom(table).where("id", "=", entityId).execute();
     }

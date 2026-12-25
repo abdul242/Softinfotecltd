@@ -8,11 +8,11 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  ClipboardCheck,
   Laptop,
   Menu,
   MessageCircle,
   MonitorCog,
+  Network,
   ShieldCheck,
   Wrench,
   X,
@@ -20,6 +20,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import styles from "./PublicLanding.module.css";
+import { isSafeExternalUrl } from "../helpers/isSafeExternalUrl";
+import { postSalesEnquiry } from "../endpoints/sales-enquiries_POST.schema";
+import type {
+  ProductCatalogResponse,
+} from "../helpers/commercialTypes";
 
 type MediaSlide = {
   id: number | string;
@@ -46,87 +51,58 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 };
 
-type Props = { homepage: HomepageContent; gallery: MediaSlide[] };
+type Props = {
+  homepage: HomepageContent;
+  gallery: MediaSlide[];
+  catalog?: ProductCatalogResponse;
+  catalogLoading?: boolean;
+  catalogError?: string;
+  homepageError?: string;
+};
 
-const products: {
-  icon: LucideIcon;
-  eyebrow: string;
-  title: string;
-  image: string;
-  imageAlt: string;
-  copy: string;
-  message: string;
-}[] = [
-  {
-    icon: BatteryCharging,
-    eyebrow: "POWER & ENERGY",
-    title: "Inverters & backup power",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&fm=jpg&q=80&w=1200",
-    imageAlt: "Solar panels representing backup power solutions",
-    copy: "Inverters, batteries, solar accessories and reliable power systems.",
-    message: "I am interested in inverters and backup power solutions.",
-  },
-  {
-    icon: Camera,
-    eyebrow: "SECURITY & SURVEILLANCE",
-    title: "CCTV & security systems",
-    image:
-      "https://images.unsplash.com/photo-1746570059140-bf6427d695c4?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200",
-    imageAlt: "Security camera and surveillance equipment",
-    copy: "Cameras, recording equipment, access control and security accessories.",
-    message: "I am interested in CCTV and security systems.",
-  },
-  {
-    icon: Laptop,
-    eyebrow: "COMPUTERS & GADGETS",
-    title: "Computers & IT gadgets",
-    image:
-      "https://images.unsplash.com/photo-1768483538267-fce52de424d5?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200",
-    imageAlt: "Laptop and modern computer workspace",
-    copy: "Computers, peripherals and practical technology for work and home.",
-    message: "I am interested in computers and IT gadgets.",
-  },
-];
+type EnquirySelection = {
+  interestType: "product" | "service" | "project" | "general";
+  interestLabel: string;
+  productId?: string;
+  categoryId?: string;
+  serviceId?: string;
+};
 
-const services: {
-  icon: LucideIcon;
-  number: string;
-  title: string;
-  copy: string;
-  message: string;
-}[] = [
-  {
-    icon: Wrench,
-    number: "01",
-    title: "Repairs & servicing",
-    copy: "Troubleshooting and maintenance for inverters, CCTV systems and computers.",
-    message: "I need repair or servicing support.",
-  },
-  {
-    icon: ClipboardCheck,
-    number: "02",
-    title: "Installation & setup",
-    copy: "Site assessment, installation, configuration, testing and handover.",
-    message: "I would like to discuss installation or setup.",
-  },
-  {
-    icon: MonitorCog,
-    number: "03",
-    title: "Technology consulting",
-    copy: "Practical advice on equipment, system design and technology projects.",
-    message: "I would like technology consulting.",
-  },
-  {
-    icon: ShieldCheck,
-    number: "04",
-    title: "Ongoing support",
-    copy: "Responsive technical assistance and planned maintenance for your systems.",
-    message: "I would like ongoing technical support.",
-  },
-];
+type EnquiryForm = {
+  contactName: string;
+  phone: string;
+  email: string;
+  organization: string;
+  requirements: string;
+  preferredContactMethod: "phone" | "email" | "whatsapp";
+  website: string;
+};
 
-export default function PublicLanding({ homepage, gallery }: Props) {
+const categoryIcons: Record<string, LucideIcon> = {
+  "inverters-backup-power": BatteryCharging,
+  "cctv-security-systems": Camera,
+  "computers-laptops": Laptop,
+  "networking-connectivity": Network,
+  "accessories-technology-gadgets": MonitorCog,
+  "smart-home-business-technology": ShieldCheck,
+};
+const serviceIcons: Record<string, LucideIcon> = {
+  battery: BatteryCharging,
+  camera: Camera,
+  laptop: Laptop,
+  network: Network,
+  consultancy: MonitorCog,
+  wrench: Wrench,
+};
+
+export default function PublicLanding({
+  homepage,
+  gallery,
+  catalog,
+  catalogLoading = false,
+  catalogError,
+  homepageError,
+}: Props) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -137,6 +113,20 @@ export default function PublicLanding({ homepage, gallery }: Props) {
   const [ios, setIos] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("");
+  const [productSearch, setProductSearch] = useState("");
+  const [enquirySelection, setEnquirySelection] = useState<EnquirySelection | null>(null);
+  const [enquiryForm, setEnquiryForm] = useState<EnquiryForm>({
+    contactName: "",
+    phone: "",
+    email: "",
+    organization: "",
+    requirements: "",
+    preferredContactMethod: "phone",
+    website: "",
+  });
+  const [enquiryError, setEnquiryError] = useState("");
+  const [enquiryReference, setEnquiryReference] = useState("");
 
   const slides = useMemo(() => {
     const uploaded = gallery
@@ -191,8 +181,9 @@ export default function PublicLanding({ homepage, gallery }: Props) {
   const paused = hovered || focused;
   const whatsapp = `https://wa.me/${phone}`;
   const slide = slides[active] ?? slides[0];
+  const targetUrl = isSafeExternalUrl(slide.targetUrl) ? slide.targetUrl : null;
   const headline = String(
-    homepage.headline || "Power your space.|Protect what matters.|Stay connected.",
+    homepage.headline || "Technology solutions|for homes & businesses",
   )
     .split("|")
     .filter(Boolean);
@@ -203,11 +194,51 @@ export default function PublicLanding({ homepage, gallery }: Props) {
     .filter(Boolean);
   const whatsappLink = (message: string) =>
     `${whatsapp}?text=${encodeURIComponent(`Hello Soft Information Technology Ltd. ${message}`)}`;
+  const categories = catalog?.categories ?? [];
+  const productList = catalog?.products ?? [];
+  const visibleProducts = useMemo(() => {
+    const search = productSearch.trim().toLowerCase();
+    return productList.filter((product) => {
+      const matchesCategory = !activeCategory || product.categoryId === activeCategory;
+      const searchable = [
+        product.name,
+        product.description,
+        product.categoryName,
+        ...Object.entries(product.specifications).flat(),
+      ].join(" ").toLowerCase();
+      return matchesCategory && (!search || searchable.includes(search));
+    });
+  }, [activeCategory, productList, productSearch]);
+
+  const openEnquiry = (selection: EnquirySelection) => {
+    setEnquirySelection(selection);
+    setEnquiryError("");
+    setEnquiryReference("");
+  };
+
+  const submitEnquiry = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!enquirySelection) return;
+    setEnquiryError("");
+    try {
+      const result = await postSalesEnquiry({
+        ...enquiryForm,
+        ...enquirySelection,
+        organization: enquiryForm.organization || undefined,
+      });
+      setEnquiryReference(result.reference);
+    } catch (error) {
+      setEnquiryError(error instanceof Error ? error.message : "Unable to submit your enquiry.");
+    }
+  };
 
   useEffect(() => {
     const onPrompt = (event: Event) => {
       event.preventDefault();
       setInstallPrompt(event as InstallPromptEvent);
+      if (!sessionStorage.getItem("sit-install-dismissed")) {
+        setShowInstall(true);
+      }
     };
     const onInstalled = () => {
       setShowInstall(false);
@@ -221,7 +252,7 @@ export default function PublicLanding({ homepage, gallery }: Props) {
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
 
-    if (!standalone && !sessionStorage.getItem("sit-install-dismissed")) {
+    if (isIOS && !standalone && !sessionStorage.getItem("sit-install-dismissed")) {
       const timer = window.setTimeout(() => setShowInstall(true), 1200);
       return () => {
         window.clearTimeout(timer);
@@ -264,6 +295,15 @@ export default function PublicLanding({ homepage, gallery }: Props) {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!enquirySelection) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setEnquirySelection(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [enquirySelection]);
 
   const dismissInstall = () => {
     setShowInstall(false);
@@ -340,28 +380,28 @@ export default function PublicLanding({ homepage, gallery }: Props) {
             <Link to="/login" onClick={closeMenu}>
               Customer / Staff portal <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
-            <a
-              href={whatsappLink("I would like to request a quotation.")}
-              target="_blank"
-              rel="noreferrer"
-              onClick={closeMenu}
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                openEnquiry({ interestType: "general", interestLabel: "General product or service enquiry" });
+              }}
             >
               <MessageCircle size={15} aria-hidden="true" /> Request a quote
-            </a>
+            </button>
           </div>
         </nav>
         <div className={styles.headerActions}>
           <Link to="/login" className={styles.portal}>
             Customer / Staff portal <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
-          <a
+          <button
+            type="button"
             className={styles.headerWhatsApp}
-            href={whatsappLink("I would like to request a quotation.")}
-            target="_blank"
-            rel="noreferrer"
+            onClick={() => openEnquiry({ interestType: "general", interestLabel: "General product or service enquiry" })}
           >
-            <MessageCircle size={15} aria-hidden="true" /> Get a quote
-          </a>
+            <MessageCircle size={15} aria-hidden="true" /> Request a quote
+          </button>
         </div>
       </header>
 
@@ -385,14 +425,13 @@ export default function PublicLanding({ homepage, gallery }: Props) {
               "Inverters, CCTV, computers and gadgets—backed by expert installation, repairs, servicing and technology consulting."}
           </p>
           <div className={styles.heroActions}>
-            <a
-              href={whatsappLink("I would like a quotation for your products or services.")}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
               className={styles.primary}
+              onClick={() => openEnquiry({ interestType: "general", interestLabel: "General product or service enquiry" })}
             >
               <MessageCircle size={17} aria-hidden="true" /> Request a quotation
-            </a>
+            </button>
             <a href="#products" className={styles.secondary}>
               Explore products <ArrowRight size={16} aria-hidden="true" />
             </a>
@@ -441,8 +480,8 @@ export default function PublicLanding({ homepage, gallery }: Props) {
             <div className={styles.mediaCaption} aria-live={paused ? "polite" : "off"}>
               <small>SOFT INFORMATION TECHNOLOGY LTD</small>
               <b>{slide.caption || slide.altText}</b>
-              {slide.targetUrl && (
-                <a href={slide.targetUrl} target="_blank" rel="noreferrer">
+              {targetUrl && (
+                <a href={targetUrl} target="_blank" rel="noopener noreferrer">
                   Learn more <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               )}
@@ -564,6 +603,7 @@ export default function PublicLanding({ homepage, gallery }: Props) {
           <b>COMPANY UPDATE</b><span>{homepage.announcement}</span>
         </div>
       )}
+      {homepageError && <p className={styles.catalogError} role="status">Some homepage content could not be loaded. Please refresh or contact our team.</p>}
       {newsItems.length > 0 && (
         <div className={styles.newsStrip} aria-label="Company updates">
           <b>FROM OUR TEAM</b>
@@ -575,36 +615,86 @@ export default function PublicLanding({ homepage, gallery }: Props) {
         <div className={styles.sectionHead}>
           <div>
             <span className={styles.kicker}>PRODUCTS & EQUIPMENT</span>
-            <h2 id="products-title">Technology that works for you.</h2>
+            <h2 id="products-title">Explore technology for your space.</h2>
           </div>
           <p>
-            Tell us what you need. We’ll help you choose the right equipment,
-            configuration and support.
+            Browse the product categories we supply. Product details and prices
+            appear only when confirmed by our team.
           </p>
         </div>
         <div className={styles.productGrid}>
-          {products.map((item) => (
-            <a
-              key={item.title}
-              className={styles.productCard}
-              href={whatsappLink(item.message)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className={styles.productImageFrame}>
-                <img src={item.image} alt={item.imageAlt} loading="lazy" />
-                <span>ASK ABOUT THIS CATEGORY</span>
-              </div>
-              <div className={styles.productIcon}>
-                <item.icon size={25} aria-hidden="true" />
-              </div>
-              <small>{item.eyebrow}</small>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-              <b>Make an enquiry <ArrowUpRight size={15} aria-hidden="true" /></b>
-            </a>
-          ))}
+          {categories.map((item) => {
+            const Icon = categoryIcons[item.slug] || MonitorCog;
+            return (
+              <article key={item.id} className={styles.productCard}>
+                <div className={styles.productImageFrame}>
+                  {item.imageUrl ? <img src={item.imageUrl} alt={item.name} loading="lazy" /> : <div className={styles.imagePlaceholder}><Icon size={34} aria-hidden="true" /></div>}
+                  <span>PRODUCT CATEGORY</span>
+                </div>
+                <div className={styles.productIcon}><Icon size={25} aria-hidden="true" /></div>
+                <h3>{item.name}</h3>
+                <p>{item.description || "Speak with our team about equipment options for your needs."}</p>
+                <div className={styles.categoryActions}>
+                  <button
+                    type="button"
+                    className={styles.categoryBrowse}
+                    onClick={() => {
+                      setActiveCategory(item.id);
+                      if (productList.length) document.getElementById("featured-products")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+                      else openEnquiry({ interestType: "product", categoryId: item.id, interestLabel: item.name });
+                    }}
+                  >
+                    Shop category <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.categoryAction}
+                    onClick={() => openEnquiry({ interestType: "product", categoryId: item.id, interestLabel: item.name })}
+                  >
+                    Request a quote
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
+        {catalogLoading && <p className={styles.catalogStatus}>Loading product categories…</p>}
+        {catalogError && <p className={styles.catalogError} role="alert">The product catalogue is temporarily unavailable. Please contact us by WhatsApp or try again shortly.</p>}
+        {!catalogLoading && !catalogError && categories.length === 0 && <p className={styles.catalogStatus}>Product categories are being configured. Contact us to discuss your requirements.</p>}
+        {categories.length > 0 && (
+          <div className={styles.featuredCatalog} id="featured-products">
+            <div className={styles.catalogHeading}>
+              <div><span className={styles.kicker}>FEATURED PRODUCTS</span><h3>Products available for enquiry</h3></div>
+              <div className={styles.catalogFilters}>
+                <label>Search products<input type="search" value={productSearch} onChange={(event) => setProductSearch(event.target.value)} placeholder="Name, description or specification" /></label>
+                <label>Category<select value={activeCategory} onChange={(event) => setActiveCategory(event.target.value)}><option value="">All categories</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+              </div>
+            </div>
+            <div className={styles.productGrid}>
+              {visibleProducts.map((item) => (
+                <article key={item.id} className={styles.productCard}>
+                  <div className={styles.productImageFrame}>
+                    {item.imageUrl ? <img src={item.imageUrl} alt={item.imageAlt || item.name} loading="lazy" /> : <div className={styles.imagePlaceholder}><MonitorCog size={34} aria-hidden="true" /></div>}
+                    <span>{item.availability.replaceAll("_", " ").toUpperCase()}</span>
+                  </div>
+                  <small>{item.categoryName}</small>
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
+                  {item.price !== null && <b className={styles.productPrice}>{item.currency} {Number(item.price).toLocaleString("en-NG")}</b>}
+                  <span className={styles.availability}>{item.availability === "in_stock" && item.stockQuantity !== null ? `${item.stockQuantity} in stock` : item.availability.replaceAll("_", " ")}</span>
+                  <details className={styles.productDetails}>
+                    <summary>Specifications & details</summary>
+                    {Object.keys(item.specifications).length > 0 ? <dl>{Object.entries(item.specifications).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl> : <p>No specifications have been provided yet.</p>}
+                  </details>
+                  <button type="button" className={styles.categoryAction} onClick={() => openEnquiry({ interestType: "product", productId: item.id, categoryId: item.categoryId, interestLabel: item.name })}>Request a quote <ArrowRight size={15} aria-hidden="true" /></button>
+                  <a className={styles.whatsappProduct} href={whatsappLink(`I am interested in ${item.name}.`)} target="_blank" rel="noreferrer"><MessageCircle size={14} aria-hidden="true" /> Ask on WhatsApp</a>
+                </article>
+              ))}
+            </div>
+            {productList.length === 0 && <p className={styles.catalogStatus}>Product details are being added. Request a quote to discuss availability with our team.</p>}
+            {productList.length > 0 && visibleProducts.length === 0 && <p className={styles.catalogStatus}>No published products match that search. Try another category or contact our team.</p>}
+          </div>
+        )}
       </section>
 
       <section className={styles.services} id="services" aria-labelledby="services-title">
@@ -619,20 +709,22 @@ export default function PublicLanding({ homepage, gallery }: Props) {
           </p>
         </div>
         <div className={styles.serviceGrid}>
-          {services.map((service) => (
-            <article className={styles.serviceCard} key={service.number}>
+          {(catalog?.services ?? []).map((service, index) => {
+            const Icon = serviceIcons[service.iconKey] || Wrench;
+            return <article className={styles.serviceCard} key={service.id}>
               <div className={styles.serviceTop}>
-                <span>{service.number}</span>
-                <service.icon aria-hidden="true" />
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <Icon aria-hidden="true" />
               </div>
-              <h3>{service.title}</h3>
-              <p>{service.copy}</p>
-              <a href={whatsappLink(service.message)} target="_blank" rel="noreferrer">
-                Discuss this service <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <button type="button" onClick={() => openEnquiry({ interestType: "service", serviceId: service.id, interestLabel: service.name })}>
+                Request service quote <ArrowUpRight size={14} aria-hidden="true" />
+              </button>
             </article>
-          ))}
+          })}
         </div>
+        {!catalogLoading && !catalogError && (catalog?.services.length ?? 0) === 0 && <p className={styles.catalogStatus}>Our service catalogue is being updated. For urgent support, use the customer portal.</p>}
       </section>
 
       <section className={styles.why} id="why-us" aria-labelledby="why-title">
@@ -673,14 +765,53 @@ export default function PublicLanding({ homepage, gallery }: Props) {
           </p>
         </div>
         <div>
-          <a href={whatsappLink("I would like to make an enquiry.")} target="_blank" rel="noreferrer">
-            <MessageCircle size={17} aria-hidden="true" /> Chat with us on WhatsApp
+          <button type="button" onClick={() => openEnquiry({ interestType: "general", interestLabel: "General product or service enquiry" })}>
+            <MessageCircle size={17} aria-hidden="true" /> Request a quote
+          </button>
+          <a href={whatsappLink("I would like to discuss an installation or maintenance service.")} target="_blank" rel="noreferrer">
+            <Wrench size={16} aria-hidden="true" /> Book a service on WhatsApp
           </a>
           <Link to="/login">
-            Customer / Staff portal <ArrowUpRight size={15} aria-hidden="true" />
+            Existing customer support <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </section>
+
+      {enquirySelection && (
+        <div className={styles.enquiryOverlay} onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setEnquirySelection(null);
+        }}>
+          <section className={styles.enquiryDialog} role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+            <button type="button" className={styles.enquiryClose} onClick={() => setEnquirySelection(null)} aria-label="Close enquiry form"><X aria-hidden="true" /></button>
+            {enquiryReference ? (
+              <div className={styles.enquirySuccess} role="status">
+                <CheckCircle2 size={38} aria-hidden="true" />
+                <h2 id="enquiry-title">Enquiry received</h2>
+                <p>Thank you. Our team will follow up using your preferred contact method.</p>
+                <b>Reference: {enquiryReference}</b>
+                <button type="button" onClick={() => setEnquirySelection(null)}>Close</button>
+              </div>
+            ) : (
+              <>
+                <span className={styles.kicker}>TALK TO OUR SOLUTIONS TEAM</span>
+                <h2 id="enquiry-title">Request a quote</h2>
+                <p className={styles.enquiryContext}>Enquiry for: <b>{enquirySelection.interestLabel}</b></p>
+                <form className={styles.enquiryForm} onSubmit={submitEnquiry}>
+                  <label>Your name<input required minLength={2} maxLength={160} autoComplete="name" value={enquiryForm.contactName} onChange={(event) => setEnquiryForm({ ...enquiryForm, contactName: event.target.value })} /></label>
+                  <label>Phone number<input required type="tel" minLength={7} maxLength={40} autoComplete="tel" value={enquiryForm.phone} onChange={(event) => setEnquiryForm({ ...enquiryForm, phone: event.target.value })} /></label>
+                  <label>Email address<input required type="email" maxLength={200} autoComplete="email" value={enquiryForm.email} onChange={(event) => setEnquiryForm({ ...enquiryForm, email: event.target.value })} /></label>
+                  <label>Organisation (optional)<input maxLength={160} autoComplete="organization" value={enquiryForm.organization} onChange={(event) => setEnquiryForm({ ...enquiryForm, organization: event.target.value })} /></label>
+                  <label className={styles.enquiryFull}>What do you need?<textarea required minLength={15} maxLength={3000} rows={4} placeholder="Share your project requirements, location and preferred timing." value={enquiryForm.requirements} onChange={(event) => setEnquiryForm({ ...enquiryForm, requirements: event.target.value })} /></label>
+                  <label>Preferred contact method<select value={enquiryForm.preferredContactMethod} onChange={(event) => setEnquiryForm({ ...enquiryForm, preferredContactMethod: event.target.value as EnquiryForm["preferredContactMethod"] })}><option value="phone">Phone</option><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></label>
+                  <label className={styles.honeypot} aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={enquiryForm.website} onChange={(event) => setEnquiryForm({ ...enquiryForm, website: event.target.value })} /></label>
+                  {enquiryError && <p className={styles.catalogError} role="alert">{enquiryError}</p>}
+                  <button type="submit" className={styles.primary}>Send enquiry <ArrowRight size={16} aria-hidden="true" /></button>
+                </form>
+              </>
+            )}
+          </section>
+        </div>
+      )}
 
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
